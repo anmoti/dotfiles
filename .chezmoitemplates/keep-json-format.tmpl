@@ -1,0 +1,49 @@
+{{- /* args: raw=実機の中身(無ければ空文字), res=書きたいmap, indent(任意: 未指定/空文字で1行, 数値でスペース数, 文字列でそのままインデント指定) */ -}}
+{{- $parsed := dict -}}
+{{- if ne (trim .raw) "" -}}
+{{-   $tmp := .raw | fromJson -}}
+{{-   if and (kindIs "map" $tmp) (not (hasKey $tmp "Error")) -}}
+{{-     $parsed = $tmp -}}
+{{-   end -}}
+{{- end -}}
+{{- /* */ -}}
+{{- if or (not .res) (eq (.res | toJson) ($parsed | toJson)) -}}
+{{-   .raw -}}
+{{- else -}}
+{{-   $indent := "" -}}
+{{-   if hasKey . "indent" -}}
+{{-     if kindIs "string" .indent -}}
+{{-       $indent = .indent -}}
+{{-     else if not (kindIs "invalid" .indent) -}}
+{{-       $n := int .indent -}}
+{{-       if gt $n 0 -}}
+{{-         $indent = repeat $n " " -}}
+{{-       end -}}
+{{-     end -}}
+{{-   end -}}
+{{- /* */ -}}
+{{-   $out := "" -}}
+{{-   if eq $indent "" -}}
+{{-     $out = .res | toJson -}}
+{{-   else -}}
+{{-     $pretty := .res | toPrettyJson | trim -}}
+{{-     if eq $indent "  " -}}
+{{-       $out = $pretty -}}
+{{-     else -}}
+{{-       $lines := list -}}
+{{-       range splitList "\n" $pretty -}}
+{{-         $lead := regexFind "^ +" . -}}
+{{-         $body := trimPrefix $lead . -}}
+{{-         $level := div (len $lead) 2 -}}
+{{-         $lines = append $lines (printf "%s%s" (repeat $level $indent) $body) -}}
+{{-       end -}}
+{{-       $out = join "\n" $lines -}}
+{{-     end -}}
+{{-   end -}}
+{{- /* */ -}}
+{{-   if or (eq .raw "") (hasSuffix "\n" .raw) -}}
+{{-     printf "%s\n" $out -}}
+{{-   else -}}
+{{-     $out -}}
+{{-   end -}}
+{{- end -}}
