@@ -19,8 +19,8 @@
     # CLI Deps
     doppler # chezmoi
     gh # dot_gitconfig
-    fzf # chezmoi-route-changes
-    jj
+    fzf
+    unstable.jujutsu # 更新が早く重要な機能が多いため
 
     # CLI Apps
     unstable.chezmoi
