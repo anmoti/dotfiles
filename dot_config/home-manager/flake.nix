@@ -123,6 +123,7 @@
           }
         ];
         "anmoti@thinkpad-1" = mkHome [ ./profiles/desktop.nix ];
+        "anmoti@g83-arch" = mkHome [ ./profiles/desktop.nix ];
       };
     };
 }

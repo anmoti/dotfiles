@@ -74,3 +74,10 @@ hl.monitor({
   position = string.format("%dx%d", mobi.x, mobi.y),
   scale = "1.20",
 })
+
+hl.monitor({
+  output = "desc:Sharp Corporation 0x1562",
+  mode = "1920x1080@59.93",
+  position = "0x0",
+  scale = "1.33",
+})
