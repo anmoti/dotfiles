@@ -167,5 +167,9 @@ local localConfig, err = loadfile(path)
 if localConfig then
   localConfig()
 else
-  hl.notify("local.lua load failed: " .. tostring(err))
+  hl.notification.create({
+    icon = "warn",
+    text = "local.lua load failed: " .. tostring(err),
+    timeout = 15000,
+  })
 end
