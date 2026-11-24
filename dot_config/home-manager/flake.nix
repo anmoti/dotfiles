@@ -96,38 +96,24 @@
           (pkgs.lib.mapAttrsToList (name: _: dir + "/${name}"))
         ];
 
+      mkHome =
+        modules:
+        home-manager.lib.homeManagerConfiguration {
+          inherit pkgs;
+          extraSpecialArgs = { inherit agent; };
+          modules = [ ./home.nix ] ++ modules;
+        };
     in
     {
       formatter.${system} = pkgs.nixfmt-tree;
 
       packages.${system} = pkgs.lib.filterAttrs (_: pkgs.lib.isDerivation) pkgs.local;
 
-      homeConfigurations.lsp = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        extraSpecialArgs = { inherit agent; };
-        modules = [ ./home.nix ] ++ (findNixFiles ./profiles);
-      };
-
-      homeConfigurations."anmoti" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        extraSpecialArgs = { inherit agent; };
-        modules = [ ./home.nix ];
-      };
-
-      homeConfigurations."anmoti@LEGION5" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        extraSpecialArgs = { inherit agent; };
-        modules = [
-          ./home.nix
-          ./profiles/desktop.nix
-        ];
-      };
-
-      homeConfigurations."anmoti@legion5-arch" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        extraSpecialArgs = { inherit agent; };
-        modules = [
-          ./home.nix
+      homeConfigurations = {
+        lsp = mkHome (findNixFiles ./profiles);
+        anmoti = mkHome [ ];
+        "anmoti@LEGION5" = mkHome [ ./profiles/desktop.nix ];
+        "anmoti@legion5-arch" = mkHome [
           ./profiles/desktop.nix
           ./modules/brave.nix
           # Keep the qmd MCP server off the NVIDIA GPU (Vulkan via Nix Mesa only).
@@ -136,15 +122,7 @@
             home.sessionVariables.CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER = "/usr/bin/cc";
           }
         ];
-      };
-
-      homeConfigurations."anmoti@thinkpad-1" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        extraSpecialArgs = { inherit agent; };
-        modules = [
-          ./home.nix
-          ./profiles/desktop.nix
-        ];
+        "anmoti@thinkpad-1" = mkHome [ ./profiles/desktop.nix ];
       };
     };
 }

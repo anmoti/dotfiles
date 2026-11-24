@@ -1,0 +1,12 @@
+{{- /* args: path=対象ファイルパス, want=上書きするmap, indent */ -}}
+{{- $raw := "" -}}
+{{- $cur := dict -}}
+{{- if stat .path -}}
+{{-   $raw = include .path -}}
+{{-   if ne (trim $raw) "" -}}
+{{-     $cur = $raw | fromJson -}}
+{{-   end -}}
+{{- end -}}
+
+{{- $res := mergeOverwrite $cur .want -}}
+{{- includeTemplate "keep-json-format.tmpl" (dict "raw" $raw "res" $res "indent" (get . "indent" | default "")) -}}

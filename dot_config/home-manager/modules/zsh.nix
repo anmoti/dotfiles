@@ -5,6 +5,23 @@
   ...
 }:
 
+let
+  launch = pkgs.writeShellScript "launch" ''
+    exec ${pkgs.python3}/bin/python -c '
+    import subprocess
+    import sys
+
+    subprocess.Popen(
+      sys.argv[1:],
+      stdin=subprocess.DEVNULL,
+      stdout=subprocess.DEVNULL,
+      stderr=subprocess.DEVNULL,
+      start_new_session=True,
+    )
+    ' "$@"
+  '';
+in
+
 {
   home.packages = [
     pkgs.zsh-completions
@@ -33,26 +50,26 @@
       ];
     };
     initContent = lib.mkMerge [
+      # (lib.mkOrder 100 ''
+      #   # 1. 手動配置ディレクトリ
+      #   fpath=(~/.config/zsh/completions $fpath)
+      #
+      #   # 2. Home Manager / Nix Profile が配置する site-functions
+      #   fpath=(
+      #     "${config.home.profileDirectory}/share/zsh/site-functions"
+      #     "${config.home.profileDirectory}/share/zsh/vendor-completions"
+      #     $fpath
+      #   )
+      # '')
       (lib.mkOrder 550 ''
-        fpath=(~/.config/zsh/completions $fpath)
+        fpath=(${config.xdg.configHome}/zsh/completions $fpath)
       '')
       (lib.mkOrder 1000 ''
-                eval "$(proto activate zsh)"
+        eval "$(proto activate zsh)"
 
-                launch() {
-                  ${pkgs.python3}/bin/python -c '
-        import subprocess
-        import sys
-
-        subprocess.Popen(
-          sys.argv[1:],
-          stdin=subprocess.DEVNULL,
-          stdout=subprocess.DEVNULL,
-          stderr=subprocess.DEVNULL,
-          start_new_session=True,
-        )
-                  ' "$@"
-                }
+        launch() {
+          ${launch} "$@"
+        }
       '')
     ];
   };

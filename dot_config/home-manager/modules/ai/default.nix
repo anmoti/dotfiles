@@ -9,7 +9,8 @@
 let
   # sections/NN-<name>.md を { <name> = path; } にする
   sections = lib.mapAttrs' (
-    file: _: lib.nameValuePair (builtins.head (builtins.match "[^-]*-(.*)\\.md" file)) ./sections/${file}
+    file: _:
+    lib.nameValuePair (builtins.head (builtins.match "[^-]*-(.*)\\.md" file)) ./sections/${file}
   ) (builtins.readDir ./sections);
 
   # sectionsのパスをファイル名(NN-)の昇順に並べ、空行区切りで連結
@@ -25,6 +26,7 @@ in
   imports = [
     agent.mcps.homeManagerModules.default
     ./pi-mcp.nix
+    ./pi-skills.nix
   ];
 
   # `hm skills` runs npins against modules/ai/npins.
@@ -60,7 +62,7 @@ in
         scope
         safety
         communication
-        editing       # pythonやsedなどで書きかえようとして失敗するのを防ぐ
+        editing # pythonやsedなどで書きかえようとして失敗するのを防ぐ
         git
         tools
         tools-qmd
@@ -128,5 +130,6 @@ in
         tools-qmd
       ]
     );
+    inherit skills;
   };
 }
