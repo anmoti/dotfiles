@@ -7,7 +7,7 @@ local transform = {
   horizontal = 0,
   vertical = 1,
   horizontal_reverse = 2,
-  verical_reverse = 3,
+  vertical_reverse = 3,
   flipped_horizontal = 4,
   flipped_vertical = 5,
   flipped_horizontal_reverse = 6,
@@ -71,8 +71,9 @@ mobi.y = legi.y
 hl.monitor({
   output = "desc:Invalid Vendor Codename - RTK C-1 demoset-1",
   mode = string.format("%dx%d@60.00", mobi.w, mobi.h),
-  position = string.format("%dx%d", mobi.x, mobi.y),
+  position = "auto-center-down",
   scale = "1.20",
+  transform = transform.vertical_reverse
 })
 
 hl.monitor({
