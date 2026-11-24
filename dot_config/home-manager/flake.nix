@@ -129,6 +129,7 @@
         modules = [
           ./home.nix
           ./profiles/desktop.nix
+          ./modules/brave.nix
           # Keep the qmd MCP server off the NVIDIA GPU (Vulkan via Nix Mesa only).
           { programs.mcp.servers.qmd.env.QMD_LLAMA_GPU = "vulkan"; }
         ];

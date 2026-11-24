@@ -7,7 +7,7 @@
 - リポジトリのルート (`~/.local/share/chezmoi`。`.git` と `.jj` がある場所) は chezmoi の sourceDir で、`chezmoi apply` が書き込む状態そのものです。
 - 作業コピーは通常 `main` ですが、ホスト固有の bookmark (例: `legion5-arch`) とのマージの上にあることがあります。推測せず `jj log -r @` で確認してください。
 - ルートはユーザーが手で操作します (`hm update`、`chezmoi add` / `re-add`、上流に出す変更のコミット)。エージェントは編集しません。
-- workspace の一覧は `jj workspace list` で確認します。`dotfiles` は `main` を基点にした作業用 workspace です。
+- workspace の一覧は `jj workspace list` で確認します。`dotfiles` は、ユーザーが手で触る workspace です。エージェントは、指示されたときだけ編集します。
 
 ## workspace の作り方
 
@@ -48,4 +48,3 @@ jj workspace add --colocate --name <名前> ~/wip/git/github.com/anmoti/dotfiles
 
 - 変更した change ID と `jj diff -r <bookmark> --stat` を確認し、報告します。
 - 意図した change に変更が入っているかを、`jj diff -r <change>` で確認します。別の change に積まれていないことを確かめるためです。
-- コミット (`jj describe` / `git commit`) と push は、ユーザーの指示があるときだけ行います。

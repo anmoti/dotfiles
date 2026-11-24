@@ -1,5 +1,6 @@
 README.md
 AGENTS.md
+docs/
 dot_config/hypr/local.lua
 
 {{- if eq .chezmoi.os "windows" }}
