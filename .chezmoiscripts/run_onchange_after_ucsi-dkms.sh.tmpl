@@ -1,0 +1,80 @@
+#!/bin/bash
+set -eu
+
+srcdir="{{ .chezmoi.homeDir }}/.config/ucsi-dkms"
+# source hash at apply time (included so material changes re-render this script):
+# {{ output "sh" "-c" (printf "find %s -type f -print0 | xargs -0 sha256sum | awk '{print $1}' | sort | sha256sum" (printf "%s/dot_config/ucsi-dkms" .chezmoi.sourceDir)) | trim }}
+applied_kernel="{{ output "uname" "-r" }}"
+# installed hash at apply time (included so drift in /usr/src re-renders this script).
+# Package names are expected to start with "ucsi-".
+# {{ output "sh" "-c" "find /usr/src/ucsi-* -type f -print0 2>/dev/null | xargs -0 sha256sum 2>/dev/null | awk '{print $1}' | sort | sha256sum" | trim }}
+
+if [ -e /etc/NIXOS ] || grep -q '^ID=nixos' /etc/os-release 2>/dev/null; then
+    echo "ucsi-dkms: NixOS detected; materials only, skipping DKMS install" >&2
+    exit 0
+fi
+
+kernel="$(uname -r)"
+kver="${kernel%%-*}"
+major="${kver%%.*}"
+rest="${kver#*.}"
+minor="${rest%%.*}"
+if [ "$major" -lt 6 ] || { [ "$major" -eq 6 ] && [ "$minor" -lt 11 ]; }; then
+    echo "ucsi-dkms: kernel $kver < 6.11 (ucsi_acpi_read_version missing); skipping" >&2
+    exit 0
+fi
+
+if ! command -v dkms >/dev/null 2>&1; then
+    echo "ucsi-dkms: dkms not installed; skipping" >&2
+    exit 0
+fi
+
+if [ ! -d "$srcdir" ]; then
+    echo "ucsi-dkms: $srcdir not found; skipping" >&2
+    exit 1
+fi
+
+rebuild=0
+for pkgdir in "$srcdir"/*/; do
+    [ -d "$pkgdir" ] || continue
+    conf="$pkgdir/dkms.conf"
+    if [ ! -f "$conf" ]; then
+        echo "ucsi-dkms: $conf not found; skipping" >&2
+        continue
+    fi
+    name="$(sed -n 's/^PACKAGE_NAME="\([^"]*\)".*/\1/p' "$conf")"
+    version="$(sed -n 's/^PACKAGE_VERSION="\([^"]*\)".*/\1/p' "$conf")"
+    if [ -z "$name" ] || [ -z "$version" ]; then
+        echo "ucsi-dkms: cannot read PACKAGE_NAME/PACKAGE_VERSION from $conf; skipping" >&2
+        continue
+    fi
+
+    applied_hash="$(find "$pkgdir" -type f -print0 | xargs -0 sha256sum | awk '{print $1}' | sort | sha256sum)"
+    target="/usr/src/$name-$version"
+    installed_hash="$(find "$target" -type f -print0 2>/dev/null | xargs -0 sha256sum 2>/dev/null | awk '{print $1}' | sort | sha256sum)"
+    built_names="$(sed -n 's/^BUILT_MODULE_NAME\[[0-9]*\]="\([^"]*\)".*/\1/p' "$conf")"
+    present=1
+    for m in $built_names; do
+        if [ ! -e "/lib/modules/$kernel/updates/dkms/$m.ko" ] && [ ! -e "/lib/modules/$kernel/updates/dkms/$m.ko.zst" ]; then
+            present=0
+        fi
+    done
+    if [ "$installed_hash" = "$applied_hash" ] && [ "$present" -eq 1 ]; then
+        continue
+    fi
+
+    echo "ucsi-dkms: syncing $name/$version (applied with $applied_kernel) and rebuilding for $kernel" >&2
+    sudo install -d -m 755 "$target"
+    for f in "$pkgdir"*; do
+        [ -f "$f" ] || continue
+        sudo install -m "$(stat -c %a "$f")" "$f" "$target/$(basename "$f")"
+    done
+    sudo dkms remove "$name/$version" --all >/dev/null 2>&1 || true
+    sudo dkms add "$name/$version"
+    sudo dkms install "$name/$version" -k "$kernel"
+    rebuild=1
+done
+
+if [ "$rebuild" -eq 1 ]; then
+    echo "ucsi-dkms: built. Reboot or replug the dock to pick up the module." >&2
+fi

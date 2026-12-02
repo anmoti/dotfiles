@@ -1,0 +1,49 @@
+--- a/drivers/usb/typec/ucsi/ucsi_acpi.c
++++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+@@ -161,6 +161,32 @@
+ 	.async_control = ucsi_acpi_async_control
+ };
+
++/*
++ * The Lenovo Legion 5 15IAH7H firmware leaves the VERSION field of the UCSI
++ * mailbox at 0, so ucsi_register() fails with -ENODEV and no Type-C ports
++ * (and no DP alt mode on the rear port) are available. Assume UCSI 1.0.
++ */
++static int ucsi_legion_read_version(struct ucsi *ucsi, u16 *version)
++{
++	int ret;
++
++	ret = ucsi_acpi_read_version(ucsi, version);
++	if (!ret && !*version)
++		*version = UCSI_VERSION_1_0;
++
++	return ret;
++}
++
++static const struct ucsi_operations ucsi_legion_ops = {
++	.read_version = ucsi_legion_read_version,
++	.read_cci = ucsi_acpi_read_cci,
++	.poll_cci = ucsi_acpi_poll_cci,
++	.read_message_in = ucsi_acpi_read_message_in,
++	.write_message_out = ucsi_acpi_write_message_out,
++	.sync_control = ucsi_sync_control_common,
++	.async_control = ucsi_acpi_async_control
++};
++
+ static const struct dmi_system_id ucsi_acpi_quirks[] = {
+ 	{
+ 		.matches = {
+@@ -170,6 +196,14 @@
+ 		},
+ 		.driver_data = (void *)&ucsi_gram_ops,
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_FAMILY, "Legion 5 15IAH7H"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "82RB"),
++		},
++		.driver_data = (void *)&ucsi_legion_ops,
++	},
+ 	{ }
+ };
