@@ -132,6 +132,7 @@
         modules = [
           ./home.nix
           ./profiles/desktop.nix
+          ./modules/brave.nix
         ];
       };
 
