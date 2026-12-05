@@ -1,6 +1,6 @@
 local deps = {
   bin = {
-    { "tsgo", nix = "typescript-go" },
+    { "tsc", nix = "typescript" },
   },
 }
 
