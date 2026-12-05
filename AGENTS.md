@@ -159,6 +159,9 @@ Plugins are organized under `lua/plugins/` by category (`theme/`, `ui/`, `util/`
 each category has both a flat loader file (e.g., `lang.lua`) and a subdirectory for per-plugin files (e.g., `lang/`).
 Prefer adding new plugins as individual files under the subdirectory (e.g., `lang/foo.lua`) rather than appending to the flat loader file.
 `common.lua` is reserved for plugins used only as dependencies by other plugins — not for standalone plugins.
+To disable a plugin, move its file into a `disabled/` subdirectory of its category (e.g., `lang/disabled/tex.lua`).
+lazy.nvim does not descend into directories without `init.lua`, and `neovim-deps.nix.tmpl` only globs one level deep,
+so neither the plugin nor its Nix dependencies are loaded. To re-enable, move the file back.
 Core settings live in `lua/configs/`.
 
 Nix-installed rtp packages (treesitter parsers, etc.) are preserved via `performance.rtp.paths`,
