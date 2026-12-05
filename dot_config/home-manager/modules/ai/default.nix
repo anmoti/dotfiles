@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   agent,
@@ -23,6 +24,7 @@ in
 {
   imports = [
     agent.mcps.homeManagerModules.default
+    ./pi-mcp.nix
   ];
 
   # `hm skills` runs npins against modules/ai/npins.
@@ -109,4 +111,24 @@ in
     inherit skills;
   };
 
+  programs.pi-coding-agent = {
+    enable = true;
+    package = pkgs.llm-agents.pi;
+    configDir = "${config.xdg.configHome}/pi/agent";
+    enableMcpIntegration = true;
+    context = mkContext (
+      with sections;
+      [
+        header
+        scope
+        safety
+        communication
+        editing
+        git
+        heavy-tasks
+        tools
+        tools-qmd
+      ]
+    );
+  };
 }

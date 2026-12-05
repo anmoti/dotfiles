@@ -4,6 +4,8 @@
   home.username = "anmoti";
   home.homeDirectory = "/home/anmoti";
   home.stateVersion = "25.11";
+  # Home Manager tracks master while nixpkgs stays on the stable channel
+  home.enableNixpkgsReleaseCheck = false;
 
   home.sessionPath = [
     "$HOME/.local/bin"
