@@ -9,6 +9,7 @@ chezmoi 管理のファイルを追加・削除・テンプレート化すると
   Neovim プラグインのようなアプリ内プラグインは、アプリ自身のプラグインマネージャ (lazy.nvim) に任せます。
 - 例外: Linux 専用で、Nix のモジュールが設定まで生成するものは Home Manager で設定します。
   設定を Home Manager 側に置く前に、そのソフトを Windows で使わないことを確認してください。
+  ただし `pi` の拡張 (`dot_config/pi/agent/extensions/`) は、編集後に Home Manager の switch を挟まず `/reload` で試せるよう chezmoi 側に置きます。
 
 ## Windows
 

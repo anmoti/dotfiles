@@ -4,7 +4,7 @@
   ソースの名前は、dot_ と、属性の接頭辞 (exact_、private_、executable_ など)、.tmpl と .literal の接尾辞を外して、適用先の名前に直す。
   削除するディレクトリの中身は、個別には出さない。
 */ -}}
-{{- $prune := list "dot_config/home-manager" "dot_config/nvim" -}}
+{{- $prune := list "dot_config/home-manager" "dot_config/nvim" "dot_config/pi/agent/extensions" -}}
 {{- $src := .chezmoi.sourceDir | replace `\` "/" -}}
 {{- range $dir := $prune -}}
   {{- $managed := dict -}}
