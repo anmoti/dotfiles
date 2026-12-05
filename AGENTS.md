@@ -137,10 +137,10 @@ dot_editorconfig       # EditorConfig
 Two configurations: `anmoti` (base) and `anmoti@LEGION5` (desktop, adds GUI/Wayland packages).
 Composed from `modules/` (base, zsh, neovim, fonts) and `profiles/`.
 
-**Default channel: always use `pkgs` (`nixos-26.05`) unless the user explicitly requests unstable.**
+**Default channel: always use `pkgs` (`nixos-26.11`) unless the user explicitly requests unstable.**
 Use `pkgu` only when a package is unavailable in `pkgs` or the user specifically asks for the unstable version.
 
-Packages from two nixpkgs channels — `pkgs` (`nixos-26.05`) and `pkgu` (unstable) — plus
+Packages from two nixpkgs channels — `pkgs` (`nixos-26.11`) and `pkgu` (unstable) — plus
 `llm-agents.nix` (github:numtide/llm-agents.nix) for AI binaries (`claude-code`, `copilot-language-server`).
 `cache.numtide.com` is configured as a binary substituter in `dot_config/nix/nix.conf` (not in the flake's `nixConfig`, so it also applies to `nix shell` etc.); without it these packages build from source.
 Custom packages live in `pkgs/`.
