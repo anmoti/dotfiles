@@ -1,7 +1,23 @@
-{ pkgs, agent, ... }:
+{
+  pkgs,
+  lib,
+  agent,
+  ...
+}:
 
 let
-  context = ./AGENTS.md;
+  # sections/NN-<name>.md を { <name> = path; } にする
+  sections = lib.mapAttrs' (
+    file: _: lib.nameValuePair (builtins.head (builtins.match "[^-]*-(.*)\\.md" file)) ./sections/${file}
+  ) (builtins.readDir ./sections);
+
+  # sectionsのパスをファイル名(NN-)の昇順に並べ、空行区切りで連結
+  mkContext =
+    paths:
+    lib.concatMapStringsSep "\n" (p: lib.trim (builtins.readFile p) + "\n") (
+      lib.sort (a: b: baseNameOf a < baseNameOf b) paths
+    );
+
   skills = import ./skills { inherit (pkgs) lib; };
 in
 {
@@ -37,23 +53,61 @@ in
     enable = true;
     package = pkgs.llm-agents.claude-code;
     enableMcpIntegration = true;
-    inherit context skills;
+    context = mkContext (
+      with sections;
+      [
+        header
+        scope
+        safety
+        communication
+        git
+        tools
+        tools-qmd
+      ]
+    );
+    inherit skills;
   };
 
   programs.opencode = {
     enable = true;
     package = pkgs.llm-agents.opencode2;
     enableMcpIntegration = true;
-    inherit context skills;
+    context = mkContext (
+      with sections;
+      [
+        header
+        scope
+        safety
+        communication
+        editing
+        git
+        heavy-tasks
+        tools
+        tools-qmd
+      ]
+    );
+    inherit skills;
   };
+
+  home.shellAliases.opencode = "opencode2";
 
   programs.antigravity-cli = {
     enable = true;
     package = pkgs.llm-agents.antigravity-cli;
     enableMcpIntegration = true;
-    context.AGENTS = context;
+    context.AGENTS = mkContext (
+      with sections;
+      [
+        header
+        scope
+        safety
+        communication
+        git
+        tools
+        tools-qmd
+      ]
+    );
     inherit skills;
   };
 
-  home.shellAliases.opencode = "opencode2";
 }
