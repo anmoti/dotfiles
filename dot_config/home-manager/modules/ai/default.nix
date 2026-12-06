@@ -58,6 +58,7 @@ in
         scope
         safety
         communication
+        editing       # pythonやsedなどで書きかえようとして失敗するのを防ぐ
         git
         tools
         tools-qmd
