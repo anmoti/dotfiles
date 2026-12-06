@@ -11,6 +11,8 @@ chezmoi で管理する個人用 dotfiles です。パッケージ管理は Nix 
 
 ## 必ず守ること
 
+- ファイルを編集する前に、`pwd` と `jj workspace list` で作業場所を確認します。リポジトリのルート (`~/.local/share/chezmoi`) は、ユーザーが手で操作する場所なので、編集しません。専用の workspace が無ければ、基点を決めて作ります (`docs/workspaces.md`)。
+- 作業の開始時と完了の報告で、workspace のパス、change ID、基点の bookmark を報告します。ユーザーが `jj rebase` などで取り込む場所を分かるようにするためです。
 - bookmark や change の名前を指定されたら、その change を直します。その上で作業し、似た change を新しく作りません。
 - workspace の基点を独断で決めません。`main` や `@` を前提にせず、`jj log -r 'bookmarks()'` で確認します。候補が複数あれば質問します。
 - chezmoi のソースからファイルを削除したときは、ユーザーにホームディレクトリ側の対応するファイルを手動で削除するよう依頼します (chezmoi は消しません)。
@@ -35,8 +37,8 @@ Home Manager の反映は `chezmoi apply` が自動で行います (`docs/home-m
 
 次の作業の前に、対応するファイルを全文読んでください。
 
-- `docs/README.md`: `AGENTS.md` や `docs/` を編集するとき。変更したファイルと更新すべき docs の対応表、書き方の規約があります。
-- `docs/workspaces.md`: jj workspace を作る・基点を決める・jj を操作するとき。
+- `docs/README.md`: リポジトリ内のファイルを変更する作業の、完了を報告する前。`AGENTS.md` や `docs/` を編集するときも同じです。変更したファイルと更新すべき docs の対応表、書き方の規約があります。
+- `docs/workspaces.md`: 最初にファイルを編集する前 (作業場所の確認)。jj workspace を作る・基点を決める・jj を操作するときも同じです。
 - `docs/chezmoi.md`: chezmoi 管理のファイルを追加・削除・テンプレート化するとき。chezmoi と Home Manager のどちらに置くかを決めるとき。
 - `docs/home-manager.md`: `dot_config/home-manager/` を変更するとき (パッケージ追加、AI エージェントの指示・スキル・MCP を含む)。
 - `docs/neovim.md`: `dot_config/nvim/` を変更するとき。
@@ -44,4 +46,5 @@ Home Manager の反映は `chezmoi apply` が自動で行います (`docs/home-m
 ## ドキュメントの保守
 
 設定やコードを変更したら、対応する `docs/*.md` を**同じ変更の中で**更新します。
-どのファイルを更新するか、書き方、長さの上限は `docs/README.md` にあります。`AGENTS.md` や `docs/` を編集する前に、全文読んでください。
+どのファイルを更新するか、書き方、長さの上限は `docs/README.md` にあります。
+「更新は不要」と判断する前に、`docs/README.md` の対応表で、変更したファイルを照合してください。自分の判断だけで省略しません。`AGENTS.md` や `docs/` を編集する前にも、全文読んでください。
