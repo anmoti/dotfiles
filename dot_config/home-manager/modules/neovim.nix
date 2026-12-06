@@ -54,8 +54,6 @@
     ];
   };
 
-  programs.sioyek.enable = true;
-
   home.sessionVariables = {
     EDITOR = "${config.programs.neovim.finalPackage}/bin/nvim";
     VISUAL = "${config.programs.neovim.finalPackage}/bin/nvim";
