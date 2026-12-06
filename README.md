@@ -115,6 +115,14 @@ HandleLidSwitchExternalPower=ignore
 HandleLidSwitchDocked=ignore
 ```
 
+### systemd (ACPI GPE6F 暴走対策 / Dynabook G83 消費電力対策)
+
+BIOS の不具合で `gpe6F` の割り込みが暴走するため、起動時に無効化する。
+`chezmoi apply` 時に `.chezmoiscripts/run_onchange_after_disable-gpe6f.sh.tmpl` が、DMI の機種名が `dynabook G83` の端末でのみ
+`~/.config/systemd/system/disable-gpe6f.service` を `/etc/systemd/system/` へコピーして `enable --now` する (sudo を使用)。
+
+※ `/etc/systemd/system/` から `/home` へのシンボリックリンクは起動時 (`/home` マウント前) に読み込み失敗するため、実体をコピーして配置している。
+
 ## Scripts
 
 | Script | Description |

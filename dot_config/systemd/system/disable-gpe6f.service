@@ -1,0 +1,10 @@
+[Unit]
+Description=Disable buggy ACPI GPE6F interrupt storm on Dynabook G83
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'echo "disable" > /sys/firmware/acpi/interrupts/gpe6F'
+
+[Install]
+WantedBy=multi-user.target

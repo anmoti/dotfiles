@@ -1,0 +1,38 @@
+#!/bin/bash
+# Install disable-gpe6f.service into /etc/systemd/system (Dynabook G83 only).
+# Symlinks from /etc/systemd/system into /home fail to load at boot (before /home is mounted),
+# so the unit is copied, not linked.
+set -eu
+
+# unit hash (included so changes to the unit re-render this script):
+# {{ include "dot_config/systemd/system/disable-gpe6f.service" | sha256sum }}
+unit="{{ .chezmoi.homeDir }}/.config/systemd/system/disable-gpe6f.service"
+dest="/etc/systemd/system/disable-gpe6f.service"
+
+product="$(cat /sys/class/dmi/id/product_name 2>/dev/null || true)"
+case "$product" in
+    "dynabook G83"*) ;;
+    *)
+        echo "disable-gpe6f: product '$product' is not a Dynabook G83; skipping" >&2
+        exit 0
+        ;;
+esac
+
+if ! command -v systemctl >/dev/null 2>&1 || [ ! -d /run/systemd/system ]; then
+    echo "disable-gpe6f: systemd is not running; skipping" >&2
+    exit 0
+fi
+
+if [ ! -f "$unit" ]; then
+    echo "disable-gpe6f: $unit not found" >&2
+    exit 1
+fi
+
+if ! cmp -s "$unit" "$dest"; then
+    echo "disable-gpe6f: installing $dest" >&2
+    sudo install -m 644 "$unit" "$dest"
+    sudo systemctl daemon-reload
+fi
+
+# enable --now is idempotent; it also (re)applies the GPE disable for this boot.
+sudo systemctl enable --now disable-gpe6f.service
