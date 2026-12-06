@@ -41,6 +41,7 @@
           bash
           git # lazy.nvim bootstrap
           local.proto
+          typst
           wl-clipboard # clipboard provider
         ])
         ++ (import ./neovim-deps.nix pkgs)

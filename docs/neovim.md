@@ -20,4 +20,5 @@ Neovim は、`dot_config/home-manager/modules/neovim.nix` の `extraWrapperArgs`
   `pkgs` に無いものは `nix = "llm-agents.copilot-language-server"` や `nix = "local.texlive"` のように、`docs/home-manager.md` の名前空間を付けます。
 - `dot_config/home-manager/modules/neovim-deps.nix.tmpl` がこれらの宣言を集めて `neovim-deps.nix` を生成します。生成物は直接編集せず、宣言は Lua 側に書きます。
 - `dot_config/home-manager/modules/neovim.nix` 自体に書くのは、ほぼ全プラグインに共通する基本のバイナリ (`git`、`proto`、`wl-clipboard` など) と Python パッケージだけです。
+- Neovim 専用のバイナリは、`home.packages` ではなく、`extraWrapperArgs` の PATH のリストに足します。シェルには出さず、Neovim の中だけで使うためです。
 - 宣言を追加・変更したら、Home Manager の switch が再実行されます (`docs/home-manager.md` の自動 switch を参照)。
