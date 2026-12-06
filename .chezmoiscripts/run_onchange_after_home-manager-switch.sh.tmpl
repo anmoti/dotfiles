@@ -1,17 +1,20 @@
 #!/bin/bash
+set -euo pipefail
 
 # home-manager directory hash: {{ output "sh" "-c" (printf "find %s/dot_config/home-manager -type f -print0 | xargs -0 sha256sum | sort | sha256sum" .chezmoi.sourceDir) }}
 # neovim-deps hash: {{ includeTemplate "dot_config/home-manager/modules/neovim-deps.nix.tmpl" . | sha256sum }}
 
-# Run the Home Manager pinned in flake.lock, with this flake's nixpkgs (root's `nixpkgs` input)
-# so the tool is built from the same nixpkgs as the configuration. Reading the node literally
-# named "nixpkgs" is wrong: it can be an unused leftover, while root.inputs points at e.g. nixpkgs_3.
+# Run the pinned Home Manager on the flake's own nixpkgs, so the tool and the config match.
+# Look it up via root.inputs: the node named "nixpkgs" can be a leftover (root may use e.g. nixpkgs_3).
 {{- $lock := include (printf "%s/dot_config/home-manager/flake.lock" .chezmoi.sourceDir) | fromJson }}
 {{- $nixpkgs := (index $lock.nodes (index $lock.nodes.root.inputs "nixpkgs")).locked }}
-{{- $hm := (index $lock.nodes "home-manager").locked }}
+{{- $hm := (index $lock.nodes (index $lock.nodes.root.inputs "home-manager")).locked }}
 nix run \
   --override-input nixpkgs "github:{{ $nixpkgs.owner }}/{{ $nixpkgs.repo }}/{{ $nixpkgs.rev }}" \
   "github:{{ $hm.owner }}/{{ $hm.repo }}/{{ $hm.rev }}" \
   -- switch --flake ~/.config/home-manager
-proto regen
 
+# proto's shims are copies of the Nix-built `proto-shim`, so they go stale when the switch updates proto.
+if command -v proto >/dev/null; then
+  proto regen
+fi

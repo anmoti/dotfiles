@@ -174,7 +174,9 @@ Config files are written in Lua (Hyprland's native Lua config support).
 
 ### Automatic Home Manager Switch
 
-`run_onchange_after_nix-switch.sh.tmpl` triggers `home-manager switch` automatically when `chezmoi apply` detects changes.
+`run_onchange_after_home-manager-switch.sh.tmpl` triggers `home-manager switch` automatically when `chezmoi apply` detects changes.
+It then runs `proto regen`, because proto's shims are copies of `proto-shim` from the Nix-built proto and go stale when the switch updates proto.
+The script runs with `set -euo pipefail`, so a failed switch aborts `chezmoi apply` and is retried on the next run.
 The mechanism: chezmoi re-runs a `run_onchange_*` script only when the script's own content changes,
 so the template embeds a hash of all files under `dot_config/home-manager/` via `{{ output "sh" "-c" "find ... | sha256sum" }}` —
 making the script re-run whenever any Home Manager config or `flake.lock` changes.
