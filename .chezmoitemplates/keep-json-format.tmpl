@@ -34,7 +34,7 @@
 {{-       range splitList "\n" $pretty -}}
 {{-         $lead := regexFind "^ +" . -}}
 {{-         $body := trimPrefix $lead . -}}
-{{-         $level := div (len $lead) 2 -}}
+{{-         $level := div (len $lead) 2 | int -}}
 {{-         $lines = append $lines (printf "%s%s" (repeat $level $indent) $body) -}}
 {{-       end -}}
 {{-       $out = join "\n" $lines -}}
