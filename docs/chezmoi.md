@@ -28,7 +28,7 @@ Windows 対応の作業を頼まれたら、先に方針をユーザーに確認
 - `.chezmoidata.toml` に、git と jj で共通のユーザー情報 (`identity`、`ssh_signing`) があります。`dot_config/git/config.tmpl` と `dot_config/jj/config.toml.tmpl` が参照します。値を変えるときは、ここだけを直します。
 - `.chezmoitemplates/` は、実機の設定を保ったまま管理キーだけを上書きする動的 JSON のテンプレート部品です。
 - 秘密情報 (例: WakaTime の API キー) は `doppler` テンプレート関数で適用時に取得します。リポジトリに平文で置きません。
-- `.chezmoiignore` は `README.md`、`AGENTS.md`、`hypr/local.lua` を除外します。`hypr/local.lua` はマシン固有の上書き用で、`hyprland.lua` が存在するときだけ読み込みます。
+- `.chezmoiignore` は `README.md`、`AGENTS.md`、`docs/`、`hypr/local.lua` を除外します。`hypr/local.lua` はマシン固有の上書き用で、`hyprland.lua` が存在するときだけ読み込みます。
 - テンプレートを変えたら、`chezmoi cat <適用先のファイル>` で結果を確認し、`chezmoi diff` で既存ファイルとの差分を確認します。
 
 ## スクリプトの注意点
