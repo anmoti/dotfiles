@@ -29,6 +29,10 @@ Windows 対応の作業を頼まれたら、先に方針をユーザーに確認
 - `.chezmoitemplates/` は、実機の設定を保ったまま管理キーだけを上書きする動的 JSON のテンプレート部品です。
 - 秘密情報 (例: WakaTime の API キー) は `doppler` テンプレート関数で適用時に取得します。リポジトリに平文で置きません。
 - `.chezmoiignore` は `README.md`、`AGENTS.md`、`docs/`、`hypr/local.lua` を除外します。`hypr/local.lua` はマシン固有の上書き用で、`hyprland.lua` が存在するときだけ読み込みます。
+- `.chezmoiremove.tmpl` は、先頭の `$prune` に書いたソースのディレクトリ (現状は `dot_config/home-manager/`) について、適用先にあって、ソースに無い項目を、適用時に削除します。`chezmoi status` にも、削除として出ます。
+  テンプレート関数 (`glob` など) だけで書いてあり、シェルに依存しません。Windows での動作は、確認していません。
+  Nix の `readDir` が、ソースから消した古いファイルを拾うのを防ぐためです。`exact_` をディレクトリごとに付けると、ソースの名前が変わり、nixd が相対パスを評価できなくなるので使いません。
+  ソースの名前は、`dot_`、属性の接頭辞 (`exact_`、`private_`、`executable_` など)、`.tmpl` と `.literal` の接尾辞を外して、適用先の名前に直します。これ以外の名前の規則 (`run_` のスクリプト、`.chezmoiexternal` で置くファイルなど) は扱わないので、`$prune` の配下には置きません。置くと、管理しているファイルを削除対象にします。
 - テンプレートを変えたら、`chezmoi cat <適用先のファイル>` で結果を確認し、`chezmoi diff` で既存ファイルとの差分を確認します。
 
 ## スクリプトの注意点

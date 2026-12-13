@@ -1,0 +1,38 @@
+{{- /*
+  $prune に書いたソースのディレクトリについて、適用先にあって、ソースに無い項目を、適用時に削除する。
+  Nix の readDir などが、ソースから消した古いファイルを拾うのを防ぐ。
+  exact_ をディレクトリごとに付けるとソースの名前が変わり、nixd が評価できなくなるので、ここで計算する。
+  ソースの名前は、dot_ と、属性の接頭辞 (exact_、private_、executable_ など)、.tmpl と .literal の接尾辞を外して、適用先の名前に直す。
+  削除するディレクトリの中身は、個別には出さない。
+*/ -}}
+{{- $prune := list "dot_config/home-manager" -}}
+{{- $src := .chezmoi.sourceDir | replace `\` "/" -}}
+{{- range $dir := $prune -}}
+  {{- $managed := dict -}}
+  {{- $target := "" -}}
+  {{- range $entry := prepend (glob (printf "%s/%s/**" $src $dir)) (printf "%s/%s" $src $dir) -}}
+    {{- $parts := list -}}
+    {{- range $name := splitList "/" (trimPrefix (printf "%s/" $src) $entry) -}}
+      {{- $name = regexReplaceAll `^(?:(?:exact|external|private|readonly|remove|executable|empty|encrypted|create|modify|symlink|literal)_)*` $name "" -}}
+      {{- $name = regexReplaceAll `^dot_` $name "." -}}
+      {{- $name = regexReplaceAll `\.(tmpl|literal)$` $name "" -}}
+      {{- $parts = append $parts $name -}}
+    {{- end -}}
+    {{- $rel := join "/" $parts -}}
+    {{- if not $target }}{{ $target = $rel }}{{ end -}}
+    {{- $_ := set $managed $rel true -}}
+  {{- end -}}
+  {{- $stale := list -}}
+  {{- range $path := glob (printf "%s/**" $target) -}}
+    {{- if not (hasKey $managed $path) }}{{ $stale = append $stale $path }}{{ end -}}
+  {{- end -}}
+  {{- range $path := $stale -}}
+    {{- $covered := false -}}
+    {{- range $parent := $stale -}}
+      {{- if hasPrefix (printf "%s/" $parent) $path }}{{ $covered = true }}{{ end -}}
+    {{- end -}}
+    {{- if not $covered }}
+{{ regexReplaceAll `([\[\]*?{}\\])` $path `\${1}` }}
+    {{- end -}}
+  {{- end -}}
+{{- end }}
