@@ -1,0 +1,7 @@
+# chezmoi が書いたことのない既存の対象 (ソースから消えたファイルの削除を含む) も、適用前に確認する
+lessInteractive = true
+
+# `chezmoi update` fetches and moves the working copy onto `main` instead of `git pull`
+[update]
+command = "sh"
+args = ["-c", "jj git fetch && jj new main"]

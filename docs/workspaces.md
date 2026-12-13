@@ -32,14 +32,7 @@ jj workspace add --colocate --name <名前> ~/wip/git/github.com/anmoti/dotfiles
 
 - `chezmoi apply` は、ルートにチェックアウトされている内容をそのまま適用します。
 - 特定の workspace だけを試すときは `chezmoi --source <workspace のパス> apply` を使います。
-- `~/.config/chezmoi/chezmoi.toml` はマシン固有で、このリポジトリでは管理しません。`sourceDir` は既定のままにし、更新コマンドだけを上書きします。
-
-  ```toml
-  # `chezmoi update` は、fetch して作業コピーを main に移す
-  [update]
-  command = "sh"
-  args = ["-c", "jj git fetch && jj new main"]
-  ```
+- `~/.config/chezmoi/chezmoi.toml` は、ソースのルートの `.chezmoi.toml.tmpl` から、`chezmoi init` が生成します (`docs/chezmoi.md`)。`sourceDir` は既定のままにし、`chezmoi update` の更新コマンドを、fetch して作業コピーを `main` に移すものに上書きします。
 
 - `jj git fetch` を手で実行したときは、作業コピーが自動では追随しません。`jj new main` やリベースで揃えてください。
 - jj はマージ時にファイルの rename を追いません。`main` でファイル名が変わったら、該当 workspace を `main` にリベースします。
