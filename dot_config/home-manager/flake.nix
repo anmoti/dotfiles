@@ -54,6 +54,7 @@
               vscode-css-language-server = prev.callPackage ./pkgs/vscode-css-language-server/package.nix { };
               gtk-css-language-server = prev.callPackage ./pkgs/gtk-css-language-server/package.nix { };
               shuck = prev.callPackage ./pkgs/shuck/package.nix { };
+              speedia-v2500-app = prev.callPackage ./pkgs/speedia-v2500-app/package.nix { };
               catppuccin-openbox = prev.callPackage ./pkgs/catppuccin-openbox/package.nix { };
               # Patches target labwc/wlroots 0.20.2
               nestwm = prev.callPackage ./pkgs/nestwm/package.nix {
@@ -129,6 +130,7 @@
         modules = [
           ./home.nix
           ./profiles/desktop.nix
+          ./modules/printer.nix
           # Keep the qmd MCP server off the NVIDIA GPU (Vulkan via Nix Mesa only).
           {
             programs.mcp.servers.qmd.env.QMD_LLAMA_GPU = "vulkan";
