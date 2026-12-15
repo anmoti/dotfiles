@@ -29,10 +29,9 @@ Windows 対応の作業を頼まれたら、先に方針をユーザーに確認
 - `.chezmoitemplates/` は、実機の設定を保ったまま管理キーだけを上書きする動的 JSON のテンプレート部品です。
 - 秘密情報 (例: WakaTime の API キー) は `doppler` テンプレート関数で適用時に取得します。リポジトリに平文で置きません。
 - `.chezmoiignore` は `README.md`、`AGENTS.md`、`docs/`、`hypr/local.lua` を除外します。`hypr/local.lua` はマシン固有の上書き用で、`hyprland.lua` が存在するときだけ読み込みます。
-- `.chezmoiremove.tmpl` は、先頭の `$prune` に書いたソースのディレクトリ (現状は `dot_config/home-manager/`) について、適用先にあって、ソースに無い項目を、適用時に削除します。`chezmoi status` にも、削除として出ます。
-  テンプレート関数 (`glob` など) だけで書いてあり、シェルに依存しません。Windows での動作は、確認していません。
-  Nix の `readDir` が、ソースから消した古いファイルを拾うのを防ぐためです。`exact_` をディレクトリごとに付けると、ソースの名前が変わり、nixd が相対パスを評価できなくなるので使いません。
-  ソースの名前は、`dot_`、属性の接頭辞 (`exact_`、`private_`、`executable_` など)、`.tmpl` と `.literal` の接尾辞を外して、適用先の名前に直します。これ以外の名前の規則 (`run_` のスクリプト、`.chezmoiexternal` で置くファイルなど) は扱わないので、`$prune` の配下には置きません。置くと、管理しているファイルを削除対象にします。
+- `.chezmoiremove.tmpl` は、先頭の `$prune` に書いたソースのディレクトリについて、適用先にあってソースに無い項目を適用時に削除します (`chezmoi status` にも削除として出ます)。
+  ディレクトリ内のファイルを自動走査して読み込む設定は、ソースから消した古いファイルが適用先に残ると意図せず読み込まれてしまいます。ソースと適用先を一致させる必要があるディレクトリを `$prune` に入れます (ローカル専用の未管理ファイルやアプリが生成するファイルが混ざるディレクトリには入れません)。
+  `run_` スクリプトや `.chezmoiexternal` で置くファイルは `$prune` 配下に置きません (管理しているファイルを削除対象にしてしまいます)。Windows での動作は確認していません。
 - `.chezmoi.toml.tmpl` は、`~/.config/chezmoi/chezmoi.toml` の元です。`chezmoi init` が生成します。名前は、chezmoi が設定ファイルのテンプレートとして探す `.chezmoi.<形式>.tmpl` の規則で、中身は、テンプレート構文のない TOML です。
   `lessInteractive = true` は、chezmoi が書いたことのない既存の対象も、適用前に確認するための設定です。ソースから消したファイルの削除 (`.chezmoiremove.tmpl`) も、確認の対象になります。既定では、chezmoi が前回書いた内容を、手で変えたファイルしか、確認されません。
   変更したら、各ホストで `chezmoi init` を実行します。実行しないと、`chezmoi apply` が、設定ファイルのテンプレートが変わったと知らせます。

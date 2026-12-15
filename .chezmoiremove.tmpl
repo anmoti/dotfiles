@@ -1,11 +1,10 @@
 {{- /*
   $prune に書いたソースのディレクトリについて、適用先にあって、ソースに無い項目を、適用時に削除する。
-  Nix の readDir などが、ソースから消した古いファイルを拾うのを防ぐ。
   exact_ をディレクトリごとに付けるとソースの名前が変わり、nixd が評価できなくなるので、ここで計算する。
   ソースの名前は、dot_ と、属性の接頭辞 (exact_、private_、executable_ など)、.tmpl と .literal の接尾辞を外して、適用先の名前に直す。
   削除するディレクトリの中身は、個別には出さない。
 */ -}}
-{{- $prune := list "dot_config/home-manager" -}}
+{{- $prune := list "dot_config/home-manager" "dot_config/nvim" -}}
 {{- $src := .chezmoi.sourceDir | replace `\` "/" -}}
 {{- range $dir := $prune -}}
   {{- $managed := dict -}}
