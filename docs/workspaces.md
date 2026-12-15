@@ -18,7 +18,7 @@ jj workspace add --colocate --name <名前> ~/wip/git/github.com/anmoti/dotfiles
 
 - `<基点>` は、作業の対象を含む bookmark です。新規の機能なら `main`、既存の bookmark の続きならその bookmark を指定します。
   基点を間違えると、必要なファイルが無い状態から始まります (`main` には無いファイルを触る作業など)。作る前に、必要なファイルが基点に存在するかを確認してください。
-- すでに workspace がある bookmark の続きは、その workspace の中で `jj new <bookmark>` を使います。
+- すでに workspace がある bookmark の続きや、基点だけを変えたいときは、その workspace の中で `jj new <bookmark>` を使います。
 
 ## workspace の片付け
 
@@ -26,14 +26,12 @@ jj workspace add --colocate --name <名前> ~/wip/git/github.com/anmoti/dotfiles
 - `jj workspace forget` は使いません。jj の登録を外すだけでディレクトリが残り、ユーザーはそのディレクトリを削除しないためです。
 - `remove` はファイルを消すので、先に `jj st` と `jj diff --stat` で、未コミットの変更が残っていないかを確認します。
 - 他の workspace にある未コミットの変更は意図的なものです。自分で作っていない workspace は片付けません。
-- 基点を変えたいだけなら、既存の workspace で `jj new <bookmark>` を使います。
 
 ## 適用と追随
 
 - `chezmoi apply` は、ルートにチェックアウトされている内容をそのまま適用します。
 - 特定の workspace だけを試すときは `chezmoi --source <workspace のパス> apply` を使います。
-- `~/.config/chezmoi/chezmoi.toml` は、ソースのルートの `.chezmoi.toml.tmpl` から、`chezmoi init` が生成します (`docs/chezmoi.md`)。`sourceDir` は既定のままにし、`chezmoi update` の更新コマンドを、fetch して作業コピーを `main` に移すものに上書きします。
-
+- `chezmoi update` は `.chezmoi.toml.tmpl` で上書きしており、fetch して作業コピーを `main` に移します (`sourceDir` は既定のまま。設定の反映方法は `docs/chezmoi.md`)。
 - `jj git fetch` を手で実行したときは、作業コピーが自動では追随しません。`jj new main` やリベースで揃えてください。
 - jj はマージ時にファイルの rename を追いません。`main` でファイル名が変わったら、該当 workspace を `main` にリベースします。
 
