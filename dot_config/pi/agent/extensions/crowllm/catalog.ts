@@ -1,17 +1,24 @@
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
-import { builtinProviders } from "@earendil-works/pi-ai/providers/all";
+import {
+  DEFAULT_CACHE_TTL_MS,
+  type ModelCache,
+  buildBuiltinModelIndex,
+  getAgentDir,
+  getCachePath,
+  isModelCacheStale,
+  readModelCache,
+  writeModelCache,
+} from "../dynamic-provider/catalog-cache.js";
 
 export const CROWLLM_PROVIDER_ID = "crowllm";
 export const CROWLLM_OPENAI_BASE_URL = "https://crowllm.com/v1";
 export const CROWLLM_ANTHROPIC_BASE_URL = "https://crowllm.com";
 export const CROWLLM_GEMINI_BASE_URL = "https://crowllm.com/v1beta";
+export const CACHE_FILE_NAME = "crowllm-models-cache.json";
+export const CACHE_VERSION = 1;
+export const CACHE_TTL_MS = DEFAULT_CACHE_TTL_MS;
 
 const MODELS_URL = `${CROWLLM_OPENAI_BASE_URL}/models`;
 const PRICING_URL = "https://crowllm.com/api/pricing";
-const CACHE_VERSION = 1;
-export const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 
 export type CrowLLMApi =
   | "anthropic-messages"
@@ -59,61 +66,24 @@ interface RawPricingEntry {
   supported_endpoint_types?: string[];
 }
 
-export interface CrowLLMCache {
-  version: number;
-  fetchedAt: number;
-  models: CrowLLMModel[];
-}
+export type CrowLLMCache = ModelCache<CrowLLMModel>;
 
-export function getAgentDir(): string {
-  return process.env.PI_CODING_AGENT_DIR || path.join(os.homedir(), ".pi", "agent");
-}
+export { getAgentDir };
 
-export function getCachePath(): string {
-  return path.join(getAgentDir(), "crowllm-models-cache.json");
+export function getCrowLLMCachePath(): string {
+  return getCachePath(CACHE_FILE_NAME);
 }
 
 export function readCache(): CrowLLMCache | null {
-  const filePath = getCachePath();
-  if (!fs.existsSync(filePath)) {
-    return null;
-  }
-  try {
-    const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as Partial<CrowLLMCache>;
-    if (
-      raw.version !== CACHE_VERSION ||
-      typeof raw.fetchedAt !== "number" ||
-      !Array.isArray(raw.models)
-    ) {
-      return null;
-    }
-    return {
-      version: raw.version,
-      fetchedAt: raw.fetchedAt,
-      models: raw.models,
-    };
-  } catch {
-    return null;
-  }
+  return readModelCache<CrowLLMModel>(CACHE_FILE_NAME, CACHE_VERSION);
 }
 
 export function writeCache(models: CrowLLMModel[]): CrowLLMCache {
-  const cache: CrowLLMCache = {
-    version: CACHE_VERSION,
-    fetchedAt: Date.now(),
-    models,
-  };
-  const filePath = getCachePath();
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, `${JSON.stringify(cache, null, 2)}\n`, "utf8");
-  return cache;
+  return writeModelCache(CACHE_FILE_NAME, CACHE_VERSION, models);
 }
 
 export function isCacheStale(cache: CrowLLMCache | null): boolean {
-  if (!cache || cache.models.length === 0) {
-    return true;
-  }
-  return Date.now() - cache.fetchedAt > CACHE_TTL_MS;
+  return isModelCacheStale(cache, CACHE_TTL_MS);
 }
 
 export function selectEndpoint(supportedEndpointTypes?: string[]): {
@@ -137,42 +107,6 @@ function stripVariantSuffixes(id: string): string[] {
   const noThinking = noFree.replace(/-thinking$/, "");
   if (noThinking !== noFree) candidates.push(noThinking);
   return candidates;
-}
-
-function buildBuiltinModelIndex(): Map<string, any> {
-  const index = new Map<string, any>();
-  const preferredOrder = new Set(["anthropic", "google", "openai", "openrouter"]);
-  const providers: any[] = (builtinProviders as () => any[])();
-
-  const sorted = [...providers].sort((a, b) => {
-    const aPref = preferredOrder.has(a.id) ? 0 : 1;
-    const bPref = preferredOrder.has(b.id) ? 0 : 1;
-    return aPref - bPref;
-  });
-
-  for (const provider of sorted) {
-    let models: any[] = [];
-    try {
-      models = typeof provider.getModels === "function" ? provider.getModels() : [];
-    } catch {
-      continue;
-    }
-    for (const model of models) {
-      if (!model || typeof model.id !== "string") continue;
-      if (model.type && model.type !== "chat") continue;
-      const keys = [model.id];
-      const slashIdx = model.id.indexOf("/");
-      if (slashIdx !== -1) {
-        keys.push(model.id.slice(slashIdx + 1));
-      }
-      for (const key of keys) {
-        if (!index.has(key)) {
-          index.set(key, model);
-        }
-      }
-    }
-  }
-  return index;
 }
 
 function roundCost(value: number): number {
@@ -218,9 +152,14 @@ function hasThinkingTag(pricing: RawPricingEntry | undefined): boolean {
     .includes("thinking");
 }
 
-function lookupByCandidates<T>(map: Map<string, T>, id: string): T | undefined {
+function lookupByCandidates<T>(
+  map: Map<string, T>,
+  id: string,
+  caseInsensitive = false,
+): T | undefined {
   for (const key of stripVariantSuffixes(id)) {
-    const hit = map.get(key);
+    const lookupKey = caseInsensitive ? key.toLowerCase() : key;
+    const hit = map.get(lookupKey);
     if (hit !== undefined) return hit;
   }
   return undefined;
@@ -255,7 +194,7 @@ export async function fetchCrowLLMCatalog(signal?: AbortSignal): Promise<CrowLLM
     }
   }
 
-  const builtinIndex = buildBuiltinModelIndex();
+  const builtinIndex = buildBuiltinModelIndex(["anthropic", "google", "openai", "openrouter"]);
   const models: CrowLLMModel[] = [];
   const seenIds = new Set<string>();
 
@@ -267,7 +206,7 @@ export async function fetchCrowLLMCatalog(signal?: AbortSignal): Promise<CrowLLM
 
     const exactPricing = pricingMap.get(raw.id);
     const fallbackPricing = exactPricing ?? lookupByCandidates(pricingMap, raw.id);
-    const builtin = lookupByCandidates(builtinIndex, raw.id);
+    const builtin = lookupByCandidates(builtinIndex, raw.id, true);
 
     const endpointTypes =
       raw.supported_endpoint_types ?? fallbackPricing?.supported_endpoint_types;
