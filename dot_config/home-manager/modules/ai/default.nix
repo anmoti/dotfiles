@@ -26,6 +26,7 @@ in
   imports = [
     agent.mcps.homeManagerModules.default
     ./pi-mcp.nix
+    ./pi-skills.nix
   ];
 
   # `hm skills` runs npins against modules/ai/npins.
@@ -129,5 +130,6 @@ in
         tools-qmd
       ]
     );
+    inherit skills;
   };
 }
