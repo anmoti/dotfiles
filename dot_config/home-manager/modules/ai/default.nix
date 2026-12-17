@@ -71,7 +71,7 @@ in
 
   programs.opencode = {
     enable = true;
-    package = pkgs.llm-agents.opencode2;
+    package = pkgs.llm-agents.opencode;
     enableMcpIntegration = true;
     context = mkContext (
       with sections;
@@ -89,8 +89,6 @@ in
     );
     inherit skills;
   };
-
-  home.shellAliases.opencode = "opencode2";
 
   programs.antigravity-cli = {
     enable = true;
