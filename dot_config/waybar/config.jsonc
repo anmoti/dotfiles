@@ -8,30 +8,13 @@
   // Left modules
   "modules-left": [
     "custom/launcher",
-    "sway/workspaces",
     "hyprland/workspaces",
-    "sway/window",
     "hyprland/window"
   ],
   "custom/launcher": {
     "format": "<span size='x-large'></span>",
     "on-click": "exec nwg-drawer -fm 'nemo' -term '$HOME/.local/bin/term -e' -closebtn right -wm hyprland -s 'drawer.gtk.css'",
     "tooltip": false
-  },
-  "sway/workspaces": {
-    "disable-scroll": true,
-    "all-outputs": true,
-    "format": "{icon}",
-    "format-icons": {
-      "3": "3",
-      "4": "4",
-      "5": "5",
-      "6": "6",
-      "7": "7",
-      "8": "8",
-      "9": "9",
-      "10": "10"
-    }
   },
   "hyprland/workspaces": {
     "format": "{icon} {windows}",
@@ -43,7 +26,6 @@
       ]
     }
   },
-  "sway/window": {},
   "hyprland/window": {},
   // Center Modules
   "modules-center": [
@@ -60,7 +42,6 @@
   },
   // Right Modules
   "modules-right": [
-    "custom/keyboard-layout",
     "idle_inhibitor",
     "cpu",
     "memory",
@@ -71,15 +52,6 @@
     "tray",
     "custom/power"
   ],
-  "custom/keyboard-layout": {
-    "exec": "i=$(swaymsg -t get_inputs); echo \"\"; echo \"$i\" | grep -m1 'xkb_active_layout_name' | cut -d '\"' -f4",
-    "format": "",
-    // Interval set only as a fallback; use signal to update the module more immediately
-    "interval": 30,
-    // See example config for sending signal to Waybar in ~/.config/sway/config.d/input
-    "signal": 1,
-    "on-click": "~/.config/waybar/scripts/keyhint.sh"
-  },
   "idle_inhibitor": {
     "format": "{icon}",
     "format-icons": {
@@ -186,7 +158,7 @@
   },
   "custom/power": {
     "format": "⏻",
-    "on-click": "exec ~/.config/sway/scripts/power_menu.sh",
+    "on-click": "exec ~/.config/waybar/scripts/power_menu.sh",
     "tooltip": false
   }
 }

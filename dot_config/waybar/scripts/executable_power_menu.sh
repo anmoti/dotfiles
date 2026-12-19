@@ -10,14 +10,14 @@ confirm_action() {
 
 case $SELECTION in
     *"󰌾 Lock"*)
-        gtklock;;
+        hyprlock;;
     *"󰤄 Suspend"*)
         if confirm_action "Suspend"; then
             systemctl suspend
         fi;;
     *"󰍃 Log out"*)
         if confirm_action "Log out"; then
-            swaymsg exit
+            hyprctl dispatch exit
         fi;;
     *" Reboot"*)
         if confirm_action "Reboot"; then
