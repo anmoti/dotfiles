@@ -10,6 +10,7 @@ let
     lib.mapAttrs (name: _: "${dir}/${name}") (
       lib.filterAttrs (_: type: type == "directory") (builtins.readDir dir)
     );
+
+  # Use yomiyasu's skills/ subdirectory rather than its root: tests/ etc. also contain SKILL.md.
 in
-skillsIn ./local
-// skillsIn "${pins.yomiyasu}/skills" # not "${pins.yomiyasu}" itself: tests/ etc. also contain SKILL.md
+skillsIn ./local // skillsIn "${pins.yomiyasu}/skills"

@@ -13,7 +13,8 @@
 }:
 
 let
-  patchesIn = dir: map (f: dir + "/${f}") (lib.sort lib.lessThan (lib.attrNames (builtins.readDir dir)));
+  patchesIn =
+    dir: map (f: dir + "/${f}") (lib.sort lib.lessThan (lib.attrNames (builtins.readDir dir)));
 
   wlroots = wlroots_0_20.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ patchesIn ./patches/wlroots;

@@ -17,12 +17,12 @@
 
       nwg-drawer # waybar
 
-      pkgs.local.qmd # Obsidian vault search (BM25 + vector)
+      local.qmd # Obsidian vault search (BM25 + vector)
 
       kdePackages.qtdeclarative # qmlls QML modules (QtQuick etc.)
 
-      pkgs.local.catppuccin-openbox # nestwm theme
-      pkgs.local.nestwm
+      local.catppuccin-openbox # nestwm theme
+      local.nestwm
       jq # nestwm-menu
     ])
     ++ pkgs.local.wallpapers;
@@ -52,7 +52,7 @@
       addons = with pkgs; [
         (catppuccin-fcitx5.override {
           withRoundedCorners = true;
-         })
+        })
         qt6Packages.fcitx5-qt
         fcitx5-gtk
         (fcitx5-skk.override { enableQt = true; })
