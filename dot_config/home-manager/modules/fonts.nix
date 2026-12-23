@@ -1,15 +1,34 @@
 { pkgs, ... }:
 
+let
+  # TeX Live のフォントは share/fonts に置かれないため、fontconfig が拾う場所へリンクする。
+  # withPackages の出力は常に texmf-dist/fonts の 1 つなので、フォントごとに分けない
+  mkTexliveFonts =
+    texlivePackages:
+    let
+      texlive = pkgs.texliveInfraOnly.withPackages texlivePackages;
+    in
+    pkgs.runCommand "texlive-fonts" { } ''
+      mkdir -p $out/share/fonts
+      ln -s ${texlive.passthru.fonts} $out/share/fonts/texlive
+    '';
+in
 {
-  home.packages = [
-    pkgs.google-fonts
-    pkgs.noto-fonts-cjk-sans
-    pkgs.noto-fonts-cjk-serif
-    pkgs.meslo-lg
-    pkgs.monaspace
-    pkgs.hackgen-font
-    pkgs.hackgen-nf-font
-    pkgs.nerd-fonts.symbols-only
+  home.packages = with pkgs; [
+    google-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-cjk-serif
+    meslo-lg
+    monaspace
+    hackgen-font
+    hackgen-nf-font
+    nerd-fonts.symbols-only
+    (mkTexliveFonts (ps: [
+      ps.haranoaji
+      ps.haranoaji-extra
+      ps.lm
+      ps.lm-math
+    ]))
   ];
 
   fonts.fontconfig = {
@@ -25,6 +44,7 @@
         "Noto Serif CJK JP"
       ];
       monospace = [ "Noto Sans Mono CJK JP" ];
+      emoji = [ "Noto Color Emoji" ];
     };
   };
 }
