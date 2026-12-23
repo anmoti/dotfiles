@@ -18,7 +18,7 @@ function createApiKeyOnlyAuth(displayName: string) {
     async login(interaction: any) {
       const key = await interaction.prompt({
         type: "secret",
-        message: `${displayName} API key (or !command)`,
+        message: `${displayName} API key`,
       });
       return { type: "api_key", key };
     },
