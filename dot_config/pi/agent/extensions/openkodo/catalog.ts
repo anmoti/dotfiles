@@ -1,20 +1,12 @@
 import {
   DEFAULT_CACHE_TTL_MS,
-  type ModelCache,
   buildBuiltinModelIndex,
-  getAgentDir,
-  getCachePath,
-  isModelCacheStale,
   pickPositiveNumber,
-  readModelCache,
-  writeModelCache,
 } from "../dynamic-provider/catalog-cache.js";
 
 export const OPENKODO_PROVIDER_ID = "openkodo";
 export const OPENKODO_OPENAI_BASE_URL = "https://api.openkodo.ai/v1";
 export const OPENKODO_ANTHROPIC_BASE_URL = "https://api.openkodo.ai";
-export const CACHE_FILE_NAME = "openkodo-models-cache.json";
-export const CACHE_VERSION = 1;
 export const CACHE_TTL_MS = DEFAULT_CACHE_TTL_MS;
 
 const MODELS_URL = `${OPENKODO_OPENAI_BASE_URL}/models`;
@@ -72,26 +64,6 @@ interface RawModelEntry {
   reasoning?: RawReasoning;
   reasoning_efforts?: string[];
   supported_parameters?: string[];
-}
-
-export type OpenKodoCache = ModelCache<OpenKodoModel>;
-
-export { getAgentDir };
-
-export function getOpenKodoCachePath(): string {
-  return getCachePath(CACHE_FILE_NAME);
-}
-
-export function readCache(): OpenKodoCache | null {
-  return readModelCache<OpenKodoModel>(CACHE_FILE_NAME, CACHE_VERSION);
-}
-
-export function writeCache(models: OpenKodoModel[]): OpenKodoCache {
-  return writeModelCache(CACHE_FILE_NAME, CACHE_VERSION, models);
-}
-
-export function isCacheStale(cache: OpenKodoCache | null): boolean {
-  return isModelCacheStale(cache, CACHE_TTL_MS);
 }
 
 export function selectEndpoint(id: string): {

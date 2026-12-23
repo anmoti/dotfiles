@@ -1,18 +1,10 @@
 import {
   DEFAULT_CACHE_TTL_MS,
-  type ModelCache,
   buildBuiltinModelIndex,
-  getAgentDir,
-  getCachePath,
-  isModelCacheStale,
-  readModelCache,
-  writeModelCache,
 } from "../dynamic-provider/catalog-cache.js";
 
 export const OPENUNCENSORED_PROVIDER_ID = "openuncensored";
 export const OPENUNCENSORED_BASE_URL = "https://api.openuncensored.com/v1";
-export const CACHE_FILE_NAME = "openuncensored-models-cache.json";
-export const CACHE_VERSION = 1;
 export const CACHE_TTL_MS = DEFAULT_CACHE_TTL_MS;
 
 const MODELS_URL = `${OPENUNCENSORED_BASE_URL}/models`;
@@ -59,26 +51,6 @@ interface RawModelEntry {
   pricing?: RawPricing;
   tags?: string[];
   available?: boolean;
-}
-
-export type OpenUncensoredCache = ModelCache<OpenUncensoredModel>;
-
-export { getAgentDir };
-
-export function getOpenUncensoredCachePath(): string {
-  return getCachePath(CACHE_FILE_NAME);
-}
-
-export function readCache(): OpenUncensoredCache | null {
-  return readModelCache<OpenUncensoredModel>(CACHE_FILE_NAME, CACHE_VERSION);
-}
-
-export function writeCache(models: OpenUncensoredModel[]): OpenUncensoredCache {
-  return writeModelCache(CACHE_FILE_NAME, CACHE_VERSION, models);
-}
-
-export function isCacheStale(cache: OpenUncensoredCache | null): boolean {
-  return isModelCacheStale(cache, CACHE_TTL_MS);
 }
 
 function lookupBuiltin(index: Map<string, any>, raw: RawModelEntry): any {

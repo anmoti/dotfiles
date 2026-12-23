@@ -8,13 +8,10 @@ import {
 import {
   type BaseModelEntry,
   DEFAULT_CACHE_TTL_MS,
-  type ModelCache,
-  isModelCacheStale,
-  readModelCache,
-  tryWriteModelCache,
+  extractStoredModels,
+  isStoredCatalogFresh,
 } from "./catalog-cache.js";
 
-const DEFAULT_STARTUP_FETCH_TIMEOUT_MS = 5000;
 const DEFAULT_REFRESH_TIMEOUT_MS = 15000;
 
 function getApiImpl(api: string) {
@@ -31,6 +28,23 @@ function getApiImpl(api: string) {
   }
 }
 
+async function fetchWithTimeout<TModel extends BaseModelEntry>(
+  fetchCatalog: (signal?: AbortSignal) => Promise<TModel[]>,
+  timeoutMs: number,
+  externalSignal?: AbortSignal,
+): Promise<TModel[]> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const onAbort = () => controller.abort();
+  externalSignal?.addEventListener("abort", onAbort, { once: true });
+  try {
+    return await fetchCatalog(controller.signal);
+  } finally {
+    clearTimeout(timer);
+    externalSignal?.removeEventListener("abort", onAbort);
+  }
+}
+
 export interface DynamicProviderConfig<TModel extends BaseModelEntry> {
   id: string;
   name: string;
@@ -38,11 +52,9 @@ export interface DynamicProviderConfig<TModel extends BaseModelEntry> {
   apiKeyEnv: string;
   apiKeyLabel?: string;
   apiKeyPrompt?: string;
-  cacheFileName: string;
-  cacheVersion: number;
   cacheTtlMs?: number;
-  startupFetchTimeoutMs?: number;
   refreshTimeoutMs?: number;
+  defaultModels?: TModel[];
   fetchCatalog: (signal?: AbortSignal) => Promise<TModel[]>;
 }
 
@@ -54,9 +66,11 @@ export interface DynamicProviderHandle<TModel extends BaseModelEntry> {
 
 export function createDynamicProvider<TModel extends BaseModelEntry>(
   config: DynamicProviderConfig<TModel>,
-  initialModels: TModel[],
+  initialModels: TModel[] = config.defaultModels ?? [],
 ): DynamicProviderHandle<TModel> {
   let models: TModel[] = [...initialModels];
+  const ttlMs = config.cacheTtlMs ?? DEFAULT_CACHE_TTL_MS;
+  const refreshTimeoutMs = config.refreshTimeoutMs ?? DEFAULT_REFRESH_TIMEOUT_MS;
 
   const resolveEnvKey = async (ctx?: { env?: (name: string) => unknown }) => {
     if (typeof ctx?.env === "function") {
@@ -103,13 +117,44 @@ export function createDynamicProvider<TModel extends BaseModelEntry>(
     },
     getModels: () => models,
     async refreshModels(context: any) {
-      const fetched = await config.fetchCatalog(context?.signal);
-      models = fetched;
-      tryWriteModelCache(config.cacheFileName, config.cacheVersion, fetched);
-      if (typeof context?.publish === "function") {
-        context.publish({
-          update: () => fetched,
+      const restored = extractStoredModels<TModel>(context?.stored);
+      if (restored && typeof context?.publish === "function") {
+        const applied = await context.publish({
+          update: () => {
+            models = restored;
+          },
         });
+        if (applied === false) {
+          return;
+        }
+      }
+
+      if (!context?.allowNetwork) {
+        return;
+      }
+
+      if (!context?.force && isStoredCatalogFresh(context?.stored, ttlMs)) {
+        return;
+      }
+
+      const fetched = await fetchWithTimeout(
+        config.fetchCatalog,
+        refreshTimeoutMs,
+        context?.signal,
+      );
+      if (context?.signal?.aborted || fetched.length === 0) {
+        return;
+      }
+
+      if (typeof context?.publish === "function") {
+        await context.publish({
+          persist: { models: fetched, checkedAt: Date.now() },
+          update: () => {
+            models = fetched;
+          },
+        });
+      } else {
+        models = fetched;
       }
     },
     stream(model: any, context: any, options: any) {
@@ -131,88 +176,10 @@ export function createDynamicProvider<TModel extends BaseModelEntry>(
   };
 }
 
-async function fetchWithTimeout<TModel extends BaseModelEntry>(
-  fetchCatalog: (signal?: AbortSignal) => Promise<TModel[]>,
-  timeoutMs: number,
-  externalSignal?: AbortSignal,
-): Promise<TModel[]> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  const onAbort = () => controller.abort();
-  externalSignal?.addEventListener("abort", onAbort, { once: true });
-  try {
-    return await fetchCatalog(controller.signal);
-  } finally {
-    clearTimeout(timer);
-    externalSignal?.removeEventListener("abort", onAbort);
-  }
-}
-
 export async function registerDynamicProviderExtension<TModel extends BaseModelEntry>(
   pi: ExtensionAPI,
   config: DynamicProviderConfig<TModel>,
 ): Promise<void> {
-  const ttlMs = config.cacheTtlMs ?? DEFAULT_CACHE_TTL_MS;
-  const startupTimeoutMs = config.startupFetchTimeoutMs ?? DEFAULT_STARTUP_FETCH_TIMEOUT_MS;
-  const refreshTimeoutMs = config.refreshTimeoutMs ?? DEFAULT_REFRESH_TIMEOUT_MS;
-
-  let cache: ModelCache<TModel> | null = readModelCache<TModel>(
-    config.cacheFileName,
-    config.cacheVersion,
-  );
-  let initialModels: TModel[] = cache?.models ?? [];
-
-  if (initialModels.length === 0) {
-    try {
-      const fetched = await fetchWithTimeout(config.fetchCatalog, startupTimeoutMs);
-      if (fetched.length > 0) {
-        initialModels = fetched;
-        cache = tryWriteModelCache(config.cacheFileName, config.cacheVersion, fetched) ?? {
-          version: config.cacheVersion,
-          fetchedAt: Date.now(),
-          models: fetched,
-        };
-      }
-    } catch {
-      // Allow Pi to start even if offline; background refresh will retry on session_start.
-    }
-  }
-
-  const handle = createDynamicProvider(config, initialModels);
+  const handle = createDynamicProvider(config);
   pi.registerProvider(handle.provider as any);
-
-  let backgroundRefreshController: AbortController | null = null;
-
-  pi.on("session_start", () => {
-    const diskCache = readModelCache<TModel>(config.cacheFileName, config.cacheVersion);
-    if (diskCache && (!cache || diskCache.fetchedAt >= cache.fetchedAt)) {
-      cache = diskCache;
-    }
-    if (!isModelCacheStale(cache, ttlMs)) {
-      return;
-    }
-    backgroundRefreshController?.abort();
-    backgroundRefreshController = new AbortController();
-    const signal = backgroundRefreshController.signal;
-
-    void fetchWithTimeout(config.fetchCatalog, refreshTimeoutMs, signal)
-      .then((fetched) => {
-        if (signal.aborted || fetched.length === 0) return;
-        handle.setModels(fetched);
-        cache = tryWriteModelCache(config.cacheFileName, config.cacheVersion, fetched) ?? {
-          version: config.cacheVersion,
-          fetchedAt: Date.now(),
-          models: fetched,
-        };
-        pi.registerProvider(handle.provider as any);
-      })
-      .catch(() => {
-        // Silent background refresh failure.
-      });
-  });
-
-  pi.on("session_shutdown", () => {
-    backgroundRefreshController?.abort();
-    backgroundRefreshController = null;
-  });
 }

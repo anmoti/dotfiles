@@ -1,0 +1,1670 @@
+[
+  {
+    "type": "chat",
+    "id": "abliterated-large-flash",
+    "name": "abliterated-large-flash",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 1,
+      "output": 2,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 262144,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "supportsStore": false,
+      "supportsReasoningEffort": true,
+      "supportsUsageInStreaming": true,
+      "maxTokensField": "max_tokens",
+      "sendSessionAffinityHeaders": true,
+      "supportsLongCacheRetention": false,
+      "thinkingFormat": "openai"
+    }
+  },
+  {
+    "type": "chat",
+    "id": "abliterated-large-v2",
+    "name": "abliterated-large-v2",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 3,
+      "output": 5,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 262144,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "supportsStore": false,
+      "supportsReasoningEffort": true,
+      "supportsUsageInStreaming": true,
+      "maxTokensField": "max_tokens",
+      "sendSessionAffinityHeaders": true,
+      "supportsLongCacheRetention": false,
+      "thinkingFormat": "openai"
+    }
+  },
+  {
+    "type": "chat",
+    "id": "abliterated-model",
+    "name": "abliterated-model",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 1,
+      "output": 3,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "aion-labs-aion-3-0",
+    "name": "aion-labs-aion-3-0",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 3.75,
+      "output": 7.5,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 128000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "aion-labs-aion-3-0-mini",
+    "name": "aion-labs-aion-3-0-mini",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.875,
+      "output": 1.75,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 128000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "aion-labs-aion-3-5",
+    "name": "aion-labs-aion-3-5",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 3.75,
+      "output": 7.5,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "aion-labs-aion-3-5-mini",
+    "name": "aion-labs-aion-3-5-mini",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.875,
+      "output": 1.75,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "aion-rp-llama-3.1-8b",
+    "name": "aion-rp-llama-3.1-8b",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.8,
+      "output": 1.6,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 32768,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "cyberheabsy",
+    "name": "cyberheabsy",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 1.5,
+      "output": 4.5,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "cydonia-24b-v4.1",
+    "name": "cydonia-24b-v4.1",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.3,
+      "output": 0.5,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 131072,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-r1-distill-qwen-32b-abliterated",
+    "name": "deepseek-r1-distill-qwen-32b-abliterated",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": true,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 1.4,
+      "output": 1.4,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 16384,
+    "maxTokens": 8192
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
+    "name": "deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.28,
+      "output": 0.28,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 32768,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-0910-uncensored",
+    "name": "deepseek-v4.1-flash-0910-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.33,
+      "output": 1.32,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 262144,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "supportsStore": false,
+      "supportsReasoningEffort": true,
+      "supportsUsageInStreaming": true,
+      "maxTokensField": "max_tokens",
+      "sendSessionAffinityHeaders": true,
+      "supportsLongCacheRetention": false,
+      "thinkingFormat": "openai"
+    }
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-0910-uncensored-thinking",
+    "name": "deepseek-v4.1-flash-0910-uncensored-thinking",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.33,
+      "output": 1.32,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 262144,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "supportsStore": false,
+      "supportsReasoningEffort": true,
+      "supportsUsageInStreaming": true,
+      "maxTokensField": "max_tokens",
+      "sendSessionAffinityHeaders": true,
+      "supportsLongCacheRetention": false,
+      "thinkingFormat": "openai"
+    }
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-1017-heretic",
+    "name": "deepseek-v4.1-flash-1017-heretic",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.33,
+      "output": 1.32,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 262144,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "supportsStore": false,
+      "supportsReasoningEffort": true,
+      "supportsUsageInStreaming": true,
+      "maxTokensField": "max_tokens",
+      "sendSessionAffinityHeaders": true,
+      "supportsLongCacheRetention": false,
+      "thinkingFormat": "openai"
+    }
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-1017-heretic-thinking",
+    "name": "deepseek-v4.1-flash-1017-heretic-thinking",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.33,
+      "output": 1.32,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 262144,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "supportsStore": false,
+      "supportsReasoningEffort": true,
+      "supportsUsageInStreaming": true,
+      "maxTokensField": "max_tokens",
+      "sendSessionAffinityHeaders": true,
+      "supportsLongCacheRetention": false,
+      "thinkingFormat": "openai"
+    }
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-1017-uncensored",
+    "name": "deepseek-v4.1-flash-1017-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.33,
+      "output": 1.32,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 262144,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "supportsStore": false,
+      "supportsReasoningEffort": true,
+      "supportsUsageInStreaming": true,
+      "maxTokensField": "max_tokens",
+      "sendSessionAffinityHeaders": true,
+      "supportsLongCacheRetention": false,
+      "thinkingFormat": "openai"
+    }
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-1017-uncensored-thinking",
+    "name": "deepseek-v4.1-flash-1017-uncensored-thinking",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.33,
+      "output": 1.32,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-1214-uncensored",
+    "name": "deepseek-v4.1-flash-1214-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.33,
+      "output": 1.32,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-1214-uncensored-thinking",
+    "name": "deepseek-v4.1-flash-1214-uncensored-thinking",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.33,
+      "output": 1.32,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-uncensored",
+    "name": "deepseek-v4.1-flash-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.33,
+      "output": 1.32,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 384000,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-uncensored-thinking",
+    "name": "deepseek-v4.1-flash-uncensored-thinking",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": true,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.33,
+      "output": 1.32,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "gemma-4-26b-a4b-it-chimeraxheretic",
+    "name": "gemma-4-26b-a4b-it-chimeraxheretic",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.12,
+      "output": 0.38,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "gemma-4-26b-a4b-uncensored",
+    "name": "gemma-4-26b-a4b-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.15,
+      "output": 0.7,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "gemma-4-31b-cognitive-unshackled",
+    "name": "gemma-4-31b-cognitive-unshackled",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.306,
+      "output": 0.306,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "gemma-4-31b-gembrain-uncensored-heretic",
+    "name": "gemma-4-31b-gembrain-uncensored-heretic",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.306,
+      "output": 0.306,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "gemma-4-31b-sdft-heretic-rp",
+    "name": "gemma-4-31b-sdft-heretic-rp",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.306,
+      "output": 0.306,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "gemma-4-uncensored",
+    "name": "gemma-4-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.1625,
+      "output": 0.5,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 256000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "glm-4.6-derestricted-v5",
+    "name": "glm-4.6-derestricted-v5",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.4,
+      "output": 1.5,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 131072,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "glm-5.3-flash-apex-abliterated",
+    "name": "glm-5.3-flash-apex-abliterated",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.15,
+      "output": 0.5,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "glm-5.3-flash-uncensored",
+    "name": "glm-5.3-flash-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.11,
+      "output": 0.45,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 131072,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "supportsStore": false,
+      "supportsReasoningEffort": true,
+      "supportsUsageInStreaming": true,
+      "maxTokensField": "max_tokens",
+      "sendSessionAffinityHeaders": true,
+      "supportsLongCacheRetention": false,
+      "thinkingFormat": "openai"
+    }
+  },
+  {
+    "type": "chat",
+    "id": "glm-5.3-uncensored",
+    "name": "glm-5.3-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.39,
+      "output": 1.32,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "grayline-qwen3-8b",
+    "name": "grayline-qwen3-8b",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.3,
+      "output": 0.3,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 32768,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "hermes-4-405b",
+    "name": "hermes-4-405b",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 1,
+      "output": 3,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 131072,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "hy4-uncensored",
+    "name": "hy4-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 1.35,
+      "output": 3.75,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 65536,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "thinkingFormat": "openrouter",
+      "supportsStrictMode": true,
+      "sendSessionAffinityHeaders": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "inkling-2-mini-uncensored",
+    "name": "inkling-2-mini-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.15,
+      "output": 0.6,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 65536,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "thinkingFormat": "openrouter",
+      "supportsStrictMode": true,
+      "sendSessionAffinityHeaders": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "inkling-2-small-uncensored",
+    "name": "inkling-2-small-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.6,
+      "output": 2.4,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 131072,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "thinkingFormat": "openrouter",
+      "supportsStrictMode": true,
+      "sendSessionAffinityHeaders": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "kimi-k3.1-pro-uncensored",
+    "name": "kimi-k3.1-pro-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 2.25,
+      "output": 4.5,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 131072,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "thinkingFormat": "openrouter",
+      "supportsStrictMode": true,
+      "sendSessionAffinityHeaders": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "l3-lunaris-8b",
+    "name": "l3-lunaris-8b",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.04,
+      "output": 0.05,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 8192,
+    "maxTokens": 4096
+  },
+  {
+    "type": "chat",
+    "id": "l3.1-euryale-70b",
+    "name": "l3.1-euryale-70b",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.85,
+      "output": 0.85,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 131072,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "ling-3.1-flash-uncensored",
+    "name": "ling-3.1-flash-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.29,
+      "output": 0.99,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 262144,
+    "compat": {
+      "thinkingFormat": "openrouter",
+      "supportsStrictMode": true,
+      "sendSessionAffinityHeaders": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "magnum-v4-72b",
+    "name": "magnum-v4-72b",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 2.5,
+      "output": 5,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 32768,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "meta-llama-3-70b-instruct-abliterated-v3.5",
+    "name": "meta-llama-3-70b-instruct-abliterated-v3.5",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.7,
+      "output": 0.7,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 8192,
+    "maxTokens": 4096
+  },
+  {
+    "type": "chat",
+    "id": "mimo-v2.6-flash-abliterated",
+    "name": "mimo-v2.6-flash-abliterated",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.5,
+      "output": 1.5,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "mimo-v2.6-flash-uncensored",
+    "name": "mimo-v2.6-flash-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.4624,
+      "output": 1.4999,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "mimo-v2.6-flash-uncensored-thinking",
+    "name": "mimo-v2.6-flash-uncensored-thinking",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": true,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.4624,
+      "output": 1.4999,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "muse-glimmer-1.5-30b-uncensored",
+    "name": "muse-glimmer-1.5-30b-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.15,
+      "output": 0.6,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "muse-glimmer-1.5-30b-uncensored-thinking",
+    "name": "muse-glimmer-1.5-30b-uncensored-thinking",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": true,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.15,
+      "output": 0.6,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "mythomax-l2-13b",
+    "name": "mythomax-l2-13b",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.08,
+      "output": 0.11,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 8192,
+    "maxTokens": 4096
+  },
+  {
+    "type": "chat",
+    "id": "nemochonk-nano-95b-a7b-uncensored",
+    "name": "nemochonk-nano-95b-a7b-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.15,
+      "output": 0.6,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "nemochonk-nano-95b-a7b-uncensored-thinking",
+    "name": "nemochonk-nano-95b-a7b-uncensored-thinking",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": true,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.15,
+      "output": 0.6,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "neuraldaredevil-8b-abliterated",
+    "name": "neuraldaredevil-8b-abliterated",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.44,
+      "output": 0.44,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 8192,
+    "maxTokens": 4096
+  },
+  {
+    "type": "chat",
+    "id": "olafangensan-glm-4.7-flash-heretic",
+    "name": "olafangensan-glm-4.7-flash-heretic",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.07,
+      "output": 0.4,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 200000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "qwen3.5-27b-blossom-v6.4-derestricted",
+    "name": "qwen3.5-27b-blossom-v6.4-derestricted",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.306,
+      "output": 0.306,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "qwen3.5-27b-bluestar-v3-derestricted",
+    "name": "qwen3.5-27b-bluestar-v3-derestricted",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.306,
+      "output": 0.306,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "qwen3.6-35b-a3b-uncensored",
+    "name": "qwen3.6-35b-a3b-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.12,
+      "output": 0.8,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 32768,
+    "maxTokens": 16384,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "thinkingFormat": "openrouter",
+      "supportsStrictMode": true,
+      "sendSessionAffinityHeaders": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "qwen3.8-27b-uncensored",
+    "name": "qwen3.8-27b-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.12,
+      "output": 0.6,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "qwen3.8-27b-uncensored-fast",
+    "name": "qwen3.8-27b-uncensored-fast",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.12,
+      "output": 0.6,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "qwen3.8-27b-uncensored-thinking",
+    "name": "qwen3.8-27b-uncensored-thinking",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.12,
+      "output": 0.6,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "qwen4-35b-a3b-uncensored",
+    "name": "qwen4-35b-a3b-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.12,
+      "output": 0.6,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 65536,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "thinkingFormat": "openrouter",
+      "supportsStrictMode": true,
+      "sendSessionAffinityHeaders": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "qwen4-35b-a3b-uncensored-thinking",
+    "name": "qwen4-35b-a3b-uncensored-thinking",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.12,
+      "output": 0.6,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 65536,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": "xhigh",
+      "max": null
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "thinkingFormat": "openrouter",
+      "supportsStrictMode": true,
+      "sendSessionAffinityHeaders": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "remm-slerp-l2-13b",
+    "name": "remm-slerp-l2-13b",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.35,
+      "output": 0.65,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 6144,
+    "maxTokens": 3072
+  },
+  {
+    "type": "chat",
+    "id": "skyfall-36b-v2",
+    "name": "skyfall-36b-v2",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.55,
+      "output": 0.8,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 32768,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "unslopnemo-12b",
+    "name": "unslopnemo-12b",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.4,
+      "output": 0.4,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "venice-uncensored",
+    "name": "venice-uncensored",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.2,
+      "output": 0.9,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 128000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "venice-uncensored-role-play",
+    "name": "venice-uncensored-role-play",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.5,
+      "output": 2,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 128000,
+    "maxTokens": 16384
+  },
+  {
+    "type": "chat",
+    "id": "weaver",
+    "name": "weaver",
+    "api": "openai-completions",
+    "provider": "openuncensored",
+    "baseUrl": "https://api.openuncensored.com/v1",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.4,
+      "output": 0.75,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 8000,
+    "maxTokens": 4000
+  }
+]

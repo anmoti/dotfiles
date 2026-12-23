@@ -1,12 +1,11 @@
+import { readBundledModels } from "../dynamic-provider/catalog-cache.js";
 import {
   type DynamicProviderConfig,
   type DynamicProviderHandle,
   createDynamicProvider,
 } from "../dynamic-provider/dynamic-provider.js";
 import {
-  CACHE_FILE_NAME,
   CACHE_TTL_MS,
-  CACHE_VERSION,
   CROWLLM_OPENAI_BASE_URL,
   CROWLLM_PROVIDER_ID,
   type CrowLLMModel,
@@ -20,9 +19,8 @@ export const crowLLMProviderConfig: DynamicProviderConfig<CrowLLMModel> = {
   name: "CrowLLM",
   baseUrl: CROWLLM_OPENAI_BASE_URL,
   apiKeyEnv: "CROWLLM_API_KEY",
-  cacheFileName: CACHE_FILE_NAME,
-  cacheVersion: CACHE_VERSION,
   cacheTtlMs: CACHE_TTL_MS,
+  defaultModels: readBundledModels<CrowLLMModel>(import.meta.url),
   fetchCatalog: fetchCrowLLMCatalog,
 };
 

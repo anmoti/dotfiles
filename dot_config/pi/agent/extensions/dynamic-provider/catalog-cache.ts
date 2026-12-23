@@ -1,6 +1,5 @@
 import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { builtinProviders } from "@earendil-works/pi-ai/providers/all";
 
 export const DEFAULT_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
@@ -10,106 +9,69 @@ export interface BaseModelEntry {
   api: string;
 }
 
-export interface ModelCache<TModel extends BaseModelEntry> {
-  version: number;
-  fetchedAt: number;
-  models: TModel[];
+export interface StoredCatalog<TModel extends BaseModelEntry> {
+  models?: TModel[];
+  checkedAt?: number;
 }
 
-export function getAgentDir(): string {
-  return process.env.PI_CODING_AGENT_DIR || path.join(os.homedir(), ".pi", "agent");
-}
-
-export function getCachePath(fileName: string): string {
-  return path.join(getAgentDir(), fileName);
-}
-
-export function readModelCache<TModel extends BaseModelEntry>(
-  fileName: string,
-  version: number,
-): ModelCache<TModel> | null {
-  const filePath = getCachePath(fileName);
-  if (!fs.existsSync(filePath)) {
-    return null;
-  }
+export function readBundledModels<TModel extends BaseModelEntry>(
+  moduleUrl: string,
+  relativePath = "./models.json",
+): TModel[] {
   try {
-    const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as Partial<ModelCache<TModel>>;
-    if (
-      raw.version !== version ||
-      typeof raw.fetchedAt !== "number" ||
-      !Array.isArray(raw.models)
-    ) {
-      return null;
+    const filePath = fileURLToPath(new URL(relativePath, moduleUrl));
+    const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as unknown;
+    if (!Array.isArray(raw)) {
+      return [];
     }
-    const validModels = raw.models.every(
+    const valid = raw.every(
       (m) =>
         m !== null &&
         typeof m === "object" &&
         typeof (m as Partial<BaseModelEntry>).id === "string" &&
         typeof (m as Partial<BaseModelEntry>).api === "string",
     );
-    if (!validModels) {
-      return null;
-    }
-    return {
-      version: raw.version,
-      fetchedAt: raw.fetchedAt,
-      models: raw.models,
-    };
+    return valid ? (raw as TModel[]) : [];
   } catch {
+    return [];
+  }
+}
+
+export function extractStoredModels<TModel extends BaseModelEntry>(
+  stored: unknown,
+): TModel[] | null {
+  if (!stored || typeof stored !== "object") {
     return null;
   }
-}
-
-export function writeModelCache<TModel extends BaseModelEntry>(
-  fileName: string,
-  version: number,
-  models: TModel[],
-): ModelCache<TModel> {
-  const cache: ModelCache<TModel> = {
-    version,
-    fetchedAt: Date.now(),
-    models,
-  };
-  const filePath = getCachePath(fileName);
-  const dir = path.dirname(filePath);
-  fs.mkdirSync(dir, { recursive: true });
-  const tmpPath = path.join(dir, `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`);
-  try {
-    fs.writeFileSync(tmpPath, `${JSON.stringify(cache, null, 2)}\n`, "utf8");
-    fs.renameSync(tmpPath, filePath);
-  } catch (err) {
-    try {
-      fs.unlinkSync(tmpPath);
-    } catch {
-      // Ignore cleanup failure.
-    }
-    throw err;
-  }
-  return cache;
-}
-
-export function tryWriteModelCache<TModel extends BaseModelEntry>(
-  fileName: string,
-  version: number,
-  models: TModel[],
-): ModelCache<TModel> | null {
-  try {
-    return writeModelCache(fileName, version, models);
-  } catch {
-    // Ignore cache write errors in read-only environments.
+  const models = (stored as StoredCatalog<TModel>).models;
+  if (!Array.isArray(models) || models.length === 0) {
     return null;
   }
+  const valid = models.every(
+    (m) =>
+      m !== null &&
+      typeof m === "object" &&
+      typeof (m as Partial<BaseModelEntry>).id === "string" &&
+      typeof (m as Partial<BaseModelEntry>).api === "string",
+  );
+  return valid ? models : null;
 }
 
-export function isModelCacheStale<TModel extends BaseModelEntry>(
-  cache: ModelCache<TModel> | null,
+export function isStoredCatalogFresh(
+  stored: unknown,
   ttlMs: number = DEFAULT_CACHE_TTL_MS,
 ): boolean {
-  if (!cache || cache.models.length === 0) {
-    return true;
+  if (!stored || typeof stored !== "object") {
+    return false;
   }
-  return Date.now() - cache.fetchedAt > ttlMs;
+  const checkedAt = (stored as StoredCatalog<BaseModelEntry>).checkedAt;
+  if (typeof checkedAt !== "number" || !Number.isFinite(checkedAt)) {
+    return false;
+  }
+  if (!extractStoredModels(stored)) {
+    return false;
+  }
+  return Date.now() - checkedAt <= ttlMs;
 }
 
 export function buildBuiltinModelIndex(preferredProviderIds: string[]): Map<string, any> {

@@ -1,20 +1,12 @@
 import {
   DEFAULT_CACHE_TTL_MS,
-  type ModelCache,
   buildBuiltinModelIndex,
-  getAgentDir,
-  getCachePath,
-  isModelCacheStale,
-  readModelCache,
-  writeModelCache,
 } from "../dynamic-provider/catalog-cache.js";
 
 export const CROWLLM_PROVIDER_ID = "crowllm";
 export const CROWLLM_OPENAI_BASE_URL = "https://crowllm.com/v1";
 export const CROWLLM_ANTHROPIC_BASE_URL = "https://crowllm.com";
 export const CROWLLM_GEMINI_BASE_URL = "https://crowllm.com/v1beta";
-export const CACHE_FILE_NAME = "crowllm-models-cache.json";
-export const CACHE_VERSION = 1;
 export const CACHE_TTL_MS = DEFAULT_CACHE_TTL_MS;
 
 const MODELS_URL = `${CROWLLM_OPENAI_BASE_URL}/models`;
@@ -64,26 +56,6 @@ interface RawPricingEntry {
   cache_ratio?: number;
   enable_groups?: string[];
   supported_endpoint_types?: string[];
-}
-
-export type CrowLLMCache = ModelCache<CrowLLMModel>;
-
-export { getAgentDir };
-
-export function getCrowLLMCachePath(): string {
-  return getCachePath(CACHE_FILE_NAME);
-}
-
-export function readCache(): CrowLLMCache | null {
-  return readModelCache<CrowLLMModel>(CACHE_FILE_NAME, CACHE_VERSION);
-}
-
-export function writeCache(models: CrowLLMModel[]): CrowLLMCache {
-  return writeModelCache(CACHE_FILE_NAME, CACHE_VERSION, models);
-}
-
-export function isCacheStale(cache: CrowLLMCache | null): boolean {
-  return isModelCacheStale(cache, CACHE_TTL_MS);
 }
 
 export function selectEndpoint(supportedEndpointTypes?: string[]): {
