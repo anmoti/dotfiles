@@ -8,6 +8,7 @@
 | `dot_config/home-manager/` (`modules/ai/sections/` を含む) | `docs/home-manager.md` |
 | `dot_config/nvim/` | `docs/neovim.md` |
 | jj の運用、workspace の作り方・基点の決め方 | `docs/workspaces.md` |
+| `dot_config/pi/agent/extensions/` | `docs/pi-extensions.md` |
 | `.chezmoi*`、`.chezmoiscripts/`、`.chezmoitemplates/`、`dot_config/udev/`、命名規則、chezmoi と Home Manager の分担 | `docs/chezmoi.md` |
 | インストール手順、必要パッケージ、スクリプトの説明 (人間向け) | `README.md` |
 | エージェントが常に守るべき規則 | `AGENTS.md` |

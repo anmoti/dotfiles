@@ -10,8 +10,18 @@ export const OPENKODO_ANTHROPIC_BASE_URL = "https://api.openkodo.ai";
 export const CACHE_TTL_MS = DEFAULT_CACHE_TTL_MS;
 
 const MODELS_URL = `${OPENKODO_OPENAI_BASE_URL}/models`;
+// /v1/models は価格を返さないため、公開サイトが使う pricing API から補う。
+const PRICING_URL = "https://openkodo.ai/api/public/models";
 
 export type OpenKodoApi = "anthropic-messages" | "openai-completions";
+
+export interface OpenKodoCost {
+  input: number;
+  output: number;
+  cacheRead: number;
+  cacheWrite: number;
+  tiers?: (OpenKodoCost & { inputTokensAbove: number })[];
+}
 
 export interface OpenKodoModel {
   type: "chat";
@@ -22,12 +32,7 @@ export interface OpenKodoModel {
   baseUrl: string;
   reasoning: boolean;
   input: ("text" | "image")[];
-  cost: {
-    input: number;
-    output: number;
-    cacheRead: number;
-    cacheWrite: number;
-  };
+  cost: OpenKodoCost;
   contextWindow: number;
   maxTokens: number;
   thinkingLevelMap?: Record<string, string | null>;
@@ -64,6 +69,84 @@ interface RawModelEntry {
   reasoning?: RawReasoning;
   reasoning_efforts?: string[];
   supported_parameters?: string[];
+}
+
+interface RawPricingEntry {
+  code: string;
+  kind?: string;
+  input_price_micros_per_mtok?: number;
+  output_price_micros_per_mtok?: number;
+  cached_input_price_micros_per_mtok?: number;
+  cache_write_price_micros_per_mtok?: number;
+  high_rate_threshold_tokens?: number;
+  high_input_price_micros_per_mtok?: number;
+  high_output_price_micros_per_mtok?: number;
+  high_cached_input_price_micros_per_mtok?: number;
+  high_cache_write_price_micros_per_mtok?: number;
+  free_until?: string | null;
+}
+
+const ZERO_COST: OpenKodoCost = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+
+function microsToUsdPerMillion(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) && value > 0
+    ? value / 1_000_000
+    : 0;
+}
+
+function isFreeUntil(freeUntil: unknown): boolean {
+  if (typeof freeUntil !== "string") return false;
+  const until = Date.parse(freeUntil);
+  return Number.isFinite(until) && until > Date.now();
+}
+
+export function computeCost(pricing: RawPricingEntry | undefined): OpenKodoCost {
+  if (!pricing || isFreeUntil(pricing.free_until)) {
+    return { ...ZERO_COST };
+  }
+  const cost: OpenKodoCost = {
+    input: microsToUsdPerMillion(pricing.input_price_micros_per_mtok),
+    output: microsToUsdPerMillion(pricing.output_price_micros_per_mtok),
+    cacheRead: microsToUsdPerMillion(pricing.cached_input_price_micros_per_mtok),
+    cacheWrite: microsToUsdPerMillion(pricing.cache_write_price_micros_per_mtok),
+  };
+  const threshold = pricing.high_rate_threshold_tokens ?? 0;
+  const high: OpenKodoCost = {
+    input: microsToUsdPerMillion(pricing.high_input_price_micros_per_mtok),
+    output: microsToUsdPerMillion(pricing.high_output_price_micros_per_mtok),
+    cacheRead: microsToUsdPerMillion(pricing.high_cached_input_price_micros_per_mtok),
+    cacheWrite: microsToUsdPerMillion(pricing.high_cache_write_price_micros_per_mtok),
+  };
+  if (threshold > 0 && (high.input > 0 || high.output > 0 || high.cacheRead > 0 || high.cacheWrite > 0)) {
+    cost.tiers = [{ inputTokensAbove: threshold, ...high }];
+  }
+  return cost;
+}
+
+async function fetchPricingIndex(
+  signal?: AbortSignal,
+): Promise<Map<string, RawPricingEntry>> {
+  const index = new Map<string, RawPricingEntry>();
+  try {
+    const res = await fetch(PRICING_URL, { signal });
+    if (!res.ok) {
+      return index;
+    }
+    const payload = (await res.json()) as { models?: RawPricingEntry[] };
+    const entries = Array.isArray(payload.models) ? payload.models : [];
+    for (const entry of entries) {
+      if (entry && typeof entry.code === "string" && entry.code) {
+        index.set(entry.code, entry);
+      }
+    }
+  } catch (error) {
+    // abort は価格なしの結果をキャッシュさせないよう呼び出し元へ返す。
+    if (signal?.aborted) {
+      throw error;
+    }
+    // 価格が取れなくてもカタログ自体は使えるようにする。
+  }
+  return index;
 }
 
 export function selectEndpoint(id: string): {
@@ -167,7 +250,10 @@ function sanitizeCompat(
 export async function fetchOpenKodoCatalog(
   signal?: AbortSignal,
 ): Promise<OpenKodoModel[]> {
-  const res = await fetch(MODELS_URL, { signal });
+  const [res, pricingIndex] = await Promise.all([
+    fetch(MODELS_URL, { signal }),
+    fetchPricingIndex(signal),
+  ]);
   if (!res.ok) {
     throw new Error(`OpenKodo /v1/models returned HTTP ${res.status}`);
   }
@@ -223,7 +309,7 @@ export async function fetchOpenKodoCatalog(
       baseUrl,
       reasoning,
       input: parseInputModalities(raw),
-      cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+      cost: computeCost(pricingIndex.get(raw.id)),
       contextWindow,
       maxTokens: Math.min(rawMaxTokens, contextWindow),
     };

@@ -1,0 +1,34 @@
+# pi 拡張 (`dot_config/pi/agent/extensions/`)
+
+`dot_config/pi/agent/extensions/` を変更するときの規約です。
+
+## 置き場所
+
+- Home Manager ではなく chezmoi 側に置きます。
+  理由: 編集を Home Manager の switch を挟まず `/reload` で試せるようにするためです。
+  switch を通すと 1 回の修正に数分かかり、試行錯誤の速度が落ちます。
+- この判断は `docs/chezmoi.md` の「chezmoi と Home Manager の役割分担」の例外にあたります。
+  パッケージ (バイナリ) の管理は Home Manager 側のままです。
+
+## 構成
+
+- どの拡張があるかは `dot_config/pi/agent/extensions/` を参照してください。
+- `openkodo`、`crowllm`、`openuncensored` は `dynamic-provider` の共通実装を使います。
+  共通処理を直すときは、影響する拡張をすべて確認してください。
+
+## カタログの反映
+
+- `dynamic-provider` を使う拡張は、同梱の `models.json` より `~/.config/pi/agent/models-store.json` のキャッシュを優先します。
+  `chezmoi apply` で `models.json` を更新しても、キャッシュが新しい (取得から 6 時間以内の) うちは古い内容が使われます。
+  反映を確認するときは `pi update --models` で強制的に取り直します。
+
+## 価格 (cost) の取得
+
+- `/v1/models` が価格を返さない場合、拡張側で別の取得元から補います。
+  どの取得元を使うかと変換規則は、各拡張の `catalog.ts` の `computeCost` とそのコメントにあります。
+- 価格を返さないモデルがあるのは異常ではありません。無料キャンペーン中のモデルは 0 円として扱います。
+
+## 型チェック
+
+- 拡張は TypeScript ファイルとして直接読み込まれるため、このリポジトリにビルド手順はありません。
+  変更後は pi を `/reload` して動作を確認します。

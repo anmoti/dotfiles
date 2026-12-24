@@ -40,6 +40,7 @@ Home Manager の反映は `chezmoi apply` が自動で行います (`docs/home-m
 - `docs/chezmoi.md`: chezmoi 管理のファイルを追加・削除・テンプレート化するとき。chezmoi と Home Manager のどちらに置くかを決めるとき。
 - `docs/home-manager.md`: `dot_config/home-manager/` を変更するとき (パッケージ追加、AI エージェントの指示・スキル・MCP を含む)。
 - `docs/neovim.md`: `dot_config/nvim/` を変更するとき。
+- `docs/pi-extensions.md`: `dot_config/pi/agent/extensions/` を変更するとき。
 
 ## ドキュメントの保守
 
