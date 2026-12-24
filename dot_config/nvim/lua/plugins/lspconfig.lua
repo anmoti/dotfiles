@@ -18,8 +18,11 @@ local common = require("utils.common")
 
 
 ---@class LspConfigServer: vim.lsp.Config
+--- `enabled`, `inlay_hints` and `setup` below are ours, not part of `vim.lsp.Config`.
+---@field enabled? boolean Skip registering this server (checked again after `setup`)
+---@field inlay_hints? boolean Enable inlay hints in this server's buffers
 ---@field settings? lsp.LSPObject
----@field setup? fun(server: LspConfigServer)
+---@field setup? fun(server: LspConfigServer) Runs once on the first matching FileType
 local default_server = {
   enabled = true,
   inlay_hints = true,
@@ -62,6 +65,8 @@ local default_server = {
 ---@param server LspConfigServer
 ---@return LspConfigServer
 local function apply_server_config(lsp_name, server)
+  -- `enabled` and `setup` are ours, so keep them out of the registered config.
+  -- `removeKeys` mutates `server`, hence merging the kept keys back afterwards.
   local tmp = common.removeKeys(server, { "enabled", "setup" })
   vim.lsp.config(lsp_name, server)
 
@@ -85,6 +90,8 @@ return {
     ---@type LspConfigOpts
     opts = {
       servers = {
+        -- Keeps `opts.servers` a table even when every `lang/*.lua` is disabled,
+        -- so the loop below never receives nil. No server is registered for it.
         dummy = {
           enabled = false,
         },
@@ -96,7 +103,8 @@ return {
       local blink_cmp = require("blink.cmp")
       local codesettings = require("codesettings")
 
-      -- Inlay hint のグローバル有効化
+      -- Enable inlay hints for all buffers. Servers with `inlay_hints = false`
+      -- opt out per buffer below.
       vim.lsp.inlay_hint.enable()
 
       ---@param server LspConfigServer
@@ -114,9 +122,12 @@ return {
         -- Merge local settings
         codesettings.with_local_settings(lsp_name, server)
 
-        -- Merge lspconfig's config
+        -- Resolve nvim-lspconfig's defaults (notably `filetypes`) before the
+        -- autocmd is created, since its pattern is taken from the result.
+        -- The second call, inside the callback, re-registers what `setup` changed.
         server = apply_server_config(lsp_name, server)
 
+        -- `enabled` may have been flipped by codesettings or by our own opts merge.
         if server.enabled then
           vim.api.nvim_create_autocmd("FileType", {
             pattern = server.filetypes,
@@ -127,11 +138,23 @@ return {
                 server = apply_server_config(lsp_name, server)
               end
 
+              -- `enabled` may have been flipped inside `setup`.
               if server.enabled then
                 vim.lsp.enable(lsp_name, true)
               end
             end,
           })
+
+          -- Inlay hints are tracked per buffer, so the `once = true` autocmd above
+          -- would only cover the first buffer. This one runs for every buffer.
+          if not server.inlay_hints then
+            vim.api.nvim_create_autocmd("FileType", {
+              pattern = server.filetypes,
+              callback = function(args)
+                vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
+              end,
+            })
+          end
         end
 
         ::continue::

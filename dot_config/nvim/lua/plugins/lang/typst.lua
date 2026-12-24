@@ -35,7 +35,9 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
-        tinymist = {},
+        tinymist = {
+          inlay_hints = false,
+        },
       },
     },
   },
