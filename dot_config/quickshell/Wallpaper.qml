@@ -5,7 +5,7 @@ import QtQuick
 Singleton {
     id: root
 
-    property var files: ["01.jpeg", "02.png", "03.jpeg", "04.png"]
+    property var files: ["01.jpeg", "02.png", "03.jpeg", "04.png", "05.png", "06.jpeg"]
     property int index: 0
 
     Timer {
