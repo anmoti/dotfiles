@@ -47,6 +47,8 @@ return {
     opts = function()
       return {
         open_cmd = open_cmd(),
+        -- typst-preview.nvim spawns `tinymist preview` directly without the LSP's `x-preview` input
+        extra_args = { "--input=x-preview=true" },
         -- Use the Nix-provided binaries instead of the plugin's own download
         dependencies_bin = {
           tinymist = "tinymist",
