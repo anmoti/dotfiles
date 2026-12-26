@@ -1,5 +1,18 @@
 {
   "pins": {
+    "jujutsu-workflow-skill": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "lufox-digital",
+        "repo": "jujutsu-workflow-skill"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "62b405539ab772750f1191e92dd8ca5d460320c4",
+      "url": "https://github.com/lufox-digital/jujutsu-workflow-skill/archive/62b405539ab772750f1191e92dd8ca5d460320c4.tar.gz",
+      "hash": "sha256-mHAjNmaNs58t4RAonSrUjaxAD0cmbqIWyBHtZj2zq48="
+    },
     "yomiyasu": {
       "type": "Git",
       "repository": {

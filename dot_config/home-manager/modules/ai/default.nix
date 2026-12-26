@@ -20,7 +20,7 @@ let
       lib.sort (a: b: baseNameOf a < baseNameOf b) paths
     );
 
-  skills = import ./skills { inherit (pkgs) lib; };
+  skills = import ./skills { inherit pkgs lib; };
 in
 {
   imports = [
