@@ -20,7 +20,7 @@ description: |
 ### 1. 定型句の検査
 
 ```bash
-python3 <スキル配置ディレクトリ>/scripts/slop_scan.py [ファイル...]
+python3 scripts/slop_scan.py [ファイル...]
 ```
 
 `python3` がなければ `python` か `py -3` で実行します。
