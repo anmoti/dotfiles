@@ -13,7 +13,7 @@
 ## 構成
 
 - どの拡張があるかは `dot_config/pi/agent/extensions/` を参照してください。
-- `openkodo`、`crowllm`、`openuncensored` は `dynamic-provider` の共通実装を使います。
+- プロバイダー追加の拡張は `dynamic-provider` の共通実装を使います。
   共通処理を直すときは、影響する拡張をすべて確認してください。
 
 ## プロンプト履歴

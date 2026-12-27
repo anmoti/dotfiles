@@ -28,17 +28,22 @@ function getApiImpl(api: string) {
   }
 }
 
+export interface FetchCatalogContext {
+  apiKey?: string;
+}
+
 async function fetchWithTimeout<TModel extends BaseModelEntry>(
-  fetchCatalog: (signal?: AbortSignal) => Promise<TModel[]>,
+  fetchCatalog: (signal?: AbortSignal, ctx?: FetchCatalogContext) => Promise<TModel[]>,
   timeoutMs: number,
   externalSignal?: AbortSignal,
+  catalogCtx?: FetchCatalogContext,
 ): Promise<TModel[]> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const onAbort = () => controller.abort();
   externalSignal?.addEventListener("abort", onAbort, { once: true });
   try {
-    return await fetchCatalog(controller.signal);
+    return await fetchCatalog(controller.signal, catalogCtx);
   } finally {
     clearTimeout(timer);
     externalSignal?.removeEventListener("abort", onAbort);
@@ -49,13 +54,13 @@ export interface DynamicProviderConfig<TModel extends BaseModelEntry> {
   id: string;
   name: string;
   baseUrl: string;
-  apiKeyEnv: string;
+  apiKeyEnv: string | string[];
   apiKeyLabel?: string;
   apiKeyPrompt?: string;
   cacheTtlMs?: number;
   refreshTimeoutMs?: number;
   defaultModels?: TModel[];
-  fetchCatalog: (signal?: AbortSignal) => Promise<TModel[]>;
+  fetchCatalog: (signal?: AbortSignal, ctx?: FetchCatalogContext) => Promise<TModel[]>;
 }
 
 export interface DynamicProviderHandle<TModel extends BaseModelEntry> {
@@ -72,13 +77,25 @@ export function createDynamicProvider<TModel extends BaseModelEntry>(
   const ttlMs = config.cacheTtlMs ?? DEFAULT_CACHE_TTL_MS;
   const refreshTimeoutMs = config.refreshTimeoutMs ?? DEFAULT_REFRESH_TIMEOUT_MS;
 
-  const resolveEnvKey = async (ctx?: { env?: (name: string) => unknown }) => {
-    if (typeof ctx?.env === "function") {
-      const fromCtx = await Promise.resolve(ctx.env(config.apiKeyEnv));
-      return typeof fromCtx === "string" && fromCtx.length > 0 ? fromCtx : undefined;
+  const apiKeyEnvs = Array.isArray(config.apiKeyEnv) ? config.apiKeyEnv : [config.apiKeyEnv];
+
+  const resolveEnvKey = async (
+    ctx?: { env?: (name: string) => unknown },
+  ): Promise<{ key: string; name: string } | undefined> => {
+    for (const name of apiKeyEnvs) {
+      if (typeof ctx?.env === "function") {
+        const fromCtx = await Promise.resolve(ctx.env(name));
+        if (typeof fromCtx === "string" && fromCtx.length > 0) {
+          return { key: fromCtx, name };
+        }
+        continue;
+      }
+      const fromProcess = process.env[name];
+      if (typeof fromProcess === "string" && fromProcess.length > 0) {
+        return { key: fromProcess, name };
+      }
     }
-    const fromProcess = process.env[config.apiKeyEnv];
-    return typeof fromProcess === "string" && fromProcess.length > 0 ? fromProcess : undefined;
+    return undefined;
   };
 
   const provider: Record<string, any> = {
@@ -104,11 +121,11 @@ export function createDynamicProvider<TModel extends BaseModelEntry>(
               source: "stored credential",
             };
           }
-          const envKey = await resolveEnvKey(args?.ctx);
-          if (envKey) {
+          const envHit = await resolveEnvKey(args?.ctx);
+          if (envHit) {
             return {
-              auth: { apiKey: envKey },
-              source: config.apiKeyEnv,
+              auth: { apiKey: envHit.key },
+              source: envHit.name,
             };
           }
           return undefined;
@@ -137,10 +154,20 @@ export function createDynamicProvider<TModel extends BaseModelEntry>(
         return;
       }
 
+      const apiKey =
+        (typeof context?.credential?.key === "string" && context.credential.key.length > 0
+          ? context.credential.key
+          : undefined) ??
+        (typeof context?.apiKey === "string" && context.apiKey.length > 0
+          ? context.apiKey
+          : undefined) ??
+        (await resolveEnvKey(context?.ctx))?.key;
+
       const fetched = await fetchWithTimeout(
         config.fetchCatalog,
         refreshTimeoutMs,
         context?.signal,
+        apiKey ? { apiKey } : undefined,
       );
       if (context?.signal?.aborted || fetched.length === 0) {
         return;
