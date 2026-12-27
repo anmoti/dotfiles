@@ -28,8 +28,9 @@
 ## カタログの反映
 
 - `dynamic-provider` を使う拡張は、同梱の `models.json` より `~/.config/pi/agent/models-store.json` のキャッシュを優先します。
-  `chezmoi apply` で `models.json` を更新しても、キャッシュが新しい (取得から 6 時間以内の) うちは古い内容が使われます。
-  反映を確認するときは `pi update --models` で強制的に取り直します。
+  `chezmoi apply` で `models.json` や `catalog.ts` を更新しても、キャッシュが新しい (取得から 6 時間以内の) うちは古い内容が使われます。
+- `pi update --models` は組み込みプロバイダーのみを更新し、拡張をロードしません (`pi` 1.10.0 で確認)。
+  拡張のカタログを強制的に取り直すときは、pi の `/model` ピッカーから更新するか、`~/.config/pi/agent/models-store.json` の該当プロバイダーの `checkedAt` を `0` にして再起動 (`/reload`) します。
 
 ## 価格 (cost) の取得
 

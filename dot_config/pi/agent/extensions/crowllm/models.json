@@ -1,6 +1,46 @@
 [
   {
     "type": "chat",
+    "id": "claude-haiku-4-5-20251001",
+    "name": "claude-haiku-4-5-20251001",
+    "api": "anthropic-messages",
+    "provider": "crowllm",
+    "baseUrl": "https://crowllm.com",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 1,
+      "output": 5,
+      "cacheRead": 0.1,
+      "cacheWrite": 0
+    },
+    "contextWindow": 200000,
+    "maxTokens": 64000,
+    "promptCache": {
+      "short": 300,
+      "long": 3600
+    },
+    "inputLimits": {
+      "maxRequestBytes": 33554432,
+      "images": {
+        "maxPerRequest": 100,
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictTools": true
+    }
+  },
+  {
+    "type": "chat",
     "id": "claude-haiku-5-5",
     "name": "claude-haiku-5-5",
     "api": "anthropic-messages",
@@ -54,8 +94,8 @@
   },
   {
     "type": "chat",
-    "id": "claude-haiku-5-5-thinking",
-    "name": "claude-haiku-5-5-thinking",
+    "id": "claude-opus-4-7",
+    "name": "claude-opus-4-7",
     "api": "anthropic-messages",
     "provider": "crowllm",
     "baseUrl": "https://crowllm.com",
@@ -65,18 +105,14 @@
       "image"
     ],
     "cost": {
-      "input": 0.1,
-      "output": 0.48,
-      "cacheRead": 0.009,
+      "input": 5,
+      "output": 25,
+      "cacheRead": 0.35,
       "cacheWrite": 0
     },
     "contextWindow": 1000000,
     "maxTokens": 128000,
     "thinkingLevelMap": {
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
       "xhigh": "xhigh",
       "max": "max"
     },
@@ -99,7 +135,52 @@
     "compat": {
       "forceAdaptiveThinking": true,
       "supportsTemperature": false,
-      "supportsMidConvoEffort": true,
+      "supportsStrictTools": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "claude-opus-4-8",
+    "name": "claude-opus-4-8",
+    "api": "anthropic-messages",
+    "provider": "crowllm",
+    "baseUrl": "https://crowllm.com",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 5,
+      "output": 25,
+      "cacheRead": 0.4,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 128000,
+    "thinkingLevelMap": {
+      "xhigh": "xhigh",
+      "max": "max"
+    },
+    "promptCache": {
+      "short": 300,
+      "long": 3600
+    },
+    "inputLimits": {
+      "maxRequestBytes": 33554432,
+      "images": {
+        "maxPerRequest": 600,
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "forceAdaptiveThinking": true,
+      "supportsTemperature": false,
       "supportsMidConvoSystemMessages": true,
       "supportsMidConvoToolChanges": true,
       "supportsStrictTools": true
@@ -210,66 +291,12 @@
   },
   {
     "type": "chat",
-    "id": "claude-opus-5-5-thinking",
-    "name": "claude-opus-5-5-thinking",
-    "api": "anthropic-messages",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 4,
-      "output": 19.89,
-      "cacheRead": 0.2,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1000000,
-    "maxTokens": 128000,
-    "thinkingLevelMap": {
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max",
-      "off": null
-    },
-    "promptCache": {
-      "short": 300,
-      "long": 3600
-    },
-    "inputLimits": {
-      "maxRequestBytes": 33554432,
-      "images": {
-        "maxPerRequest": 600,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "forceAdaptiveThinking": true,
-      "supportsTemperature": false,
-      "supportsMidConvoEffort": true,
-      "supportsMidConvoSystemMessages": true,
-      "supportsMidConvoToolChanges": true,
-      "supportsStrictTools": true
-    }
-  },
-  {
-    "type": "chat",
     "id": "claude-opus-5-6",
     "name": "claude-opus-5-6",
     "api": "anthropic-messages",
     "provider": "crowllm",
     "baseUrl": "https://crowllm.com",
-    "reasoning": true,
+    "reasoning": false,
     "input": [
       "text",
       "image"
@@ -285,8 +312,8 @@
   },
   {
     "type": "chat",
-    "id": "claude-opus-5-6-thinking",
-    "name": "claude-opus-5-6-thinking",
+    "id": "claude-sonnet-4-6",
+    "name": "claude-sonnet-4-6",
     "api": "anthropic-messages",
     "provider": "crowllm",
     "baseUrl": "https://crowllm.com",
@@ -296,36 +323,14 @@
       "image"
     ],
     "cost": {
-      "input": 4,
-      "output": 20,
-      "cacheRead": 0.2,
-      "cacheWrite": 0
-    },
-    "contextWindow": 128000,
-    "maxTokens": 16384
-  },
-  {
-    "type": "chat",
-    "id": "claude-opus-5-thinking",
-    "name": "claude-opus-5-thinking",
-    "api": "anthropic-messages",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 5,
-      "output": 20,
-      "cacheRead": 0.52,
+      "input": 3,
+      "output": 15,
+      "cacheRead": 0.3,
       "cacheWrite": 0
     },
     "contextWindow": 1000000,
     "maxTokens": 128000,
     "thinkingLevelMap": {
-      "xhigh": "xhigh",
       "max": "max"
     },
     "promptCache": {
@@ -346,10 +351,6 @@
     },
     "compat": {
       "forceAdaptiveThinking": true,
-      "supportsTemperature": false,
-      "supportsMidConvoEffort": true,
-      "supportsMidConvoSystemMessages": true,
-      "supportsMidConvoToolChanges": true,
       "supportsStrictTools": true
     }
   },
@@ -401,120 +402,12 @@
   },
   {
     "type": "chat",
-    "id": "claude-sonnet-5-5",
-    "name": "claude-sonnet-5-5",
-    "api": "anthropic-messages",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 2,
-      "output": 8,
-      "cacheRead": 0.2,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1000000,
-    "maxTokens": 128000,
-    "thinkingLevelMap": {
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max",
-      "off": null
-    },
-    "promptCache": {
-      "short": 300,
-      "long": 3600
-    },
-    "inputLimits": {
-      "maxRequestBytes": 33554432,
-      "images": {
-        "maxPerRequest": 600,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "forceAdaptiveThinking": true,
-      "supportsTemperature": false,
-      "supportsMidConvoEffort": true,
-      "supportsMidConvoSystemMessages": true,
-      "supportsMidConvoToolChanges": true,
-      "supportsStrictTools": true
-    }
-  },
-  {
-    "type": "chat",
-    "id": "claude-sonnet-5-5-thinking",
-    "name": "claude-sonnet-5-5-thinking",
-    "api": "anthropic-messages",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 2,
-      "output": 8,
-      "cacheRead": 0.2,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1000000,
-    "maxTokens": 128000,
-    "thinkingLevelMap": {
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max",
-      "off": null
-    },
-    "promptCache": {
-      "short": 300,
-      "long": 3600
-    },
-    "inputLimits": {
-      "maxRequestBytes": 33554432,
-      "images": {
-        "maxPerRequest": 600,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "forceAdaptiveThinking": true,
-      "supportsTemperature": false,
-      "supportsMidConvoEffort": true,
-      "supportsMidConvoSystemMessages": true,
-      "supportsMidConvoToolChanges": true,
-      "supportsStrictTools": true
-    }
-  },
-  {
-    "type": "chat",
     "id": "claude-sonnet-5-6",
     "name": "claude-sonnet-5-6",
     "api": "anthropic-messages",
     "provider": "crowllm",
     "baseUrl": "https://crowllm.com",
-    "reasoning": true,
+    "reasoning": false,
     "input": [
       "text",
       "image"
@@ -527,73 +420,6 @@
     },
     "contextWindow": 128000,
     "maxTokens": 16384
-  },
-  {
-    "type": "chat",
-    "id": "claude-sonnet-5-6-thinking",
-    "name": "claude-sonnet-5-6-thinking",
-    "api": "anthropic-messages",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 2,
-      "output": 10,
-      "cacheRead": 0.1,
-      "cacheWrite": 0
-    },
-    "contextWindow": 128000,
-    "maxTokens": 16384
-  },
-  {
-    "type": "chat",
-    "id": "claude-sonnet-5-thinking",
-    "name": "claude-sonnet-5-thinking",
-    "api": "anthropic-messages",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 2,
-      "output": 8,
-      "cacheRead": 0.2,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1000000,
-    "maxTokens": 128000,
-    "thinkingLevelMap": {
-      "xhigh": "xhigh",
-      "max": "max"
-    },
-    "promptCache": {
-      "short": 300,
-      "long": 3600
-    },
-    "inputLimits": {
-      "maxRequestBytes": 33554432,
-      "images": {
-        "maxPerRequest": 600,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "forceAdaptiveThinking": true,
-      "supportsTemperature": false,
-      "supportsStrictTools": true
-    }
   },
   {
     "type": "chat",
@@ -624,9 +450,7 @@
       "max": null
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -659,9 +483,7 @@
       "max": "max"
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -683,20 +505,18 @@
       "cacheWrite": 0
     },
     "contextWindow": 1048576,
-    "maxTokens": 384000,
+    "maxTokens": 393216,
     "thinkingLevelMap": {
       "off": "none",
       "minimal": null,
-      "low": "low",
+      "low": null,
       "medium": null,
       "high": "high",
-      "xhigh": null,
-      "max": "max"
+      "xhigh": "xhigh",
+      "max": null
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -729,9 +549,7 @@
       "max": null
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -775,9 +593,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -821,9 +637,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -856,9 +670,7 @@
       "max": null
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -891,9 +703,7 @@
       "max": "max"
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -919,16 +729,14 @@
     "thinkingLevelMap": {
       "off": "none",
       "minimal": null,
-      "low": "low",
+      "low": null,
       "medium": null,
       "high": "high",
-      "xhigh": null,
-      "max": "max"
+      "xhigh": "xhigh",
+      "max": null
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -961,9 +769,7 @@
       "max": null
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -1007,9 +813,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -1053,9 +857,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -1099,9 +901,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -1114,16 +914,128 @@
     "baseUrl": "https://crowllm.com/v1",
     "reasoning": true,
     "input": [
-      "text"
+      "text",
+      "image"
     ],
     "cost": {
-      "input": 0.2,
-      "output": 0.99,
-      "cacheRead": 0.0055,
+      "input": 0.102,
+      "output": 0.408,
+      "cacheRead": 0.00204,
       "cacheWrite": 0
     },
-    "contextWindow": 128000,
-    "maxTokens": 16384
+    "contextWindow": 1048576,
+    "maxTokens": 943718,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "requiresReasoningContentOnAssistantMessages": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-1214-cyber",
+    "name": "deepseek-v4.1-flash-1214-cyber",
+    "api": "openai-completions",
+    "provider": "crowllm",
+    "baseUrl": "https://crowllm.com/v1",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.3,
+      "output": 1.2,
+      "cacheRead": 0.003,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1048576,
+    "maxTokens": 943718,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "requiresReasoningContentOnAssistantMessages": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-1214-cyber-thinking",
+    "name": "deepseek-v4.1-flash-1214-cyber-thinking",
+    "api": "openai-completions",
+    "provider": "crowllm",
+    "baseUrl": "https://crowllm.com/v1",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.3,
+      "output": 1.2,
+      "cacheRead": 0.003,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1048576,
+    "maxTokens": 943718,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "requiresReasoningContentOnAssistantMessages": true
+    }
   },
   {
     "type": "chat",
@@ -1134,16 +1046,40 @@
     "baseUrl": "https://crowllm.com/v1",
     "reasoning": true,
     "input": [
-      "text"
+      "text",
+      "image"
     ],
     "cost": {
-      "input": 0.2,
-      "output": 0.99,
-      "cacheRead": 0.0055,
+      "input": 0.102,
+      "output": 0.408,
+      "cacheRead": 0.00204,
       "cacheWrite": 0
     },
-    "contextWindow": 128000,
-    "maxTokens": 16384
+    "contextWindow": 1048576,
+    "maxTokens": 943718,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "requiresReasoningContentOnAssistantMessages": true
+    }
   },
   {
     "type": "chat",
@@ -1152,9 +1088,10 @@
     "api": "openai-completions",
     "provider": "crowllm",
     "baseUrl": "https://crowllm.com/v1",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
-      "text"
+      "text",
+      "image"
     ],
     "cost": {
       "input": 0.99,
@@ -1162,8 +1099,31 @@
       "cacheRead": 0.003,
       "cacheWrite": 0
     },
-    "contextWindow": 128000,
-    "maxTokens": 16384
+    "contextWindow": 1048576,
+    "maxTokens": 943718,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "requiresReasoningContentOnAssistantMessages": true
+    }
   },
   {
     "type": "chat",
@@ -1205,84 +1165,8 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
-    }
-  },
-  {
-    "type": "chat",
-    "id": "deepseek-v4.1-flash-uncensored",
-    "name": "deepseek-v4.1-flash-uncensored",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0.35,
-      "output": 1.29,
-      "cacheRead": 0.01,
-      "cacheWrite": 0
-    },
-    "contextWindow": 128000,
-    "maxTokens": 16384
-  },
-  {
-    "type": "chat",
-    "id": "deepseek-v4.1-flash-uncensored-thinking",
-    "name": "deepseek-v4.1-flash-uncensored-thinking",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0.35,
-      "output": 1.29,
-      "cacheRead": 0.01,
-      "cacheWrite": 0
-    },
-    "contextWindow": 128000,
-    "maxTokens": 16384
-  },
-  {
-    "type": "chat",
-    "id": "ernie-5.5-flash-preview:free",
-    "name": "ernie-5.5-flash-preview:free",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0.28,
-      "output": 1.29,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1024000,
-    "maxTokens": 921600,
-    "thinkingLevelMap": {
-      "off": "none",
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": null,
-      "max": null
-    },
-    "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
     }
   },
   {
@@ -1347,174 +1231,6 @@
     },
     "contextWindow": 1048576,
     "maxTokens": 65536,
-    "thinkingLevelMap": {
-      "off": null,
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": null,
-      "max": null
-    },
-    "inputLimits": {
-      "maxRequestBytes": 20971520,
-      "images": {
-        "maxPerRequest": 3600,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    }
-  },
-  {
-    "type": "chat",
-    "id": "gemini-4-argon",
-    "name": "gemini-4-argon",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 2,
-      "output": 9,
-      "cacheRead": 0.1,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1048576,
-    "maxTokens": 32768,
-    "thinkingLevelMap": {
-      "off": null,
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": null,
-      "max": null
-    },
-    "inputLimits": {
-      "maxRequestBytes": 20971520,
-      "images": {
-        "maxPerRequest": 3600,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    }
-  },
-  {
-    "type": "chat",
-    "id": "gemini-4-argon-thinking",
-    "name": "gemini-4-argon-thinking",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 2,
-      "output": 9,
-      "cacheRead": 0.1,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1048576,
-    "maxTokens": 32768,
-    "thinkingLevelMap": {
-      "off": null,
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": null,
-      "max": null
-    },
-    "inputLimits": {
-      "maxRequestBytes": 20971520,
-      "images": {
-        "maxPerRequest": 3600,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    }
-  },
-  {
-    "type": "chat",
-    "id": "gemini-4-carbon",
-    "name": "gemini-4-carbon",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 3,
-      "output": 14,
-      "cacheRead": 0.2,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1048576,
-    "maxTokens": 32768,
-    "thinkingLevelMap": {
-      "off": null,
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": null,
-      "max": null
-    },
-    "inputLimits": {
-      "maxRequestBytes": 20971520,
-      "images": {
-        "maxPerRequest": 3600,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    }
-  },
-  {
-    "type": "chat",
-    "id": "gemini-4-carbon-thinking",
-    "name": "gemini-4-carbon-thinking",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 3,
-      "output": 14,
-      "cacheRead": 0.2,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1048576,
-    "maxTokens": 32768,
     "thinkingLevelMap": {
       "off": null,
       "minimal": null,
@@ -1665,90 +1381,6 @@
   },
   {
     "type": "chat",
-    "id": "gemini-4-neon",
-    "name": "gemini-4-neon",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 3,
-      "output": 15,
-      "cacheRead": 0.15,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1048576,
-    "maxTokens": 65536,
-    "thinkingLevelMap": {
-      "off": null,
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": null
-    },
-    "inputLimits": {
-      "maxRequestBytes": 20971520,
-      "images": {
-        "maxPerRequest": 3600,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    }
-  },
-  {
-    "type": "chat",
-    "id": "gemini-4-neon-thinking",
-    "name": "gemini-4-neon-thinking",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 3,
-      "output": 15,
-      "cacheRead": 0.15,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1048576,
-    "maxTokens": 65536,
-    "thinkingLevelMap": {
-      "off": null,
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": null
-    },
-    "inputLimits": {
-      "maxRequestBytes": 20971520,
-      "images": {
-        "maxPerRequest": 3600,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    }
-  },
-  {
-    "type": "chat",
     "id": "glm-4.6v-flash:free",
     "name": "glm-4.6v-flash:free",
     "api": "openai-completions",
@@ -1787,9 +1419,7 @@
     "contextWindow": 131072,
     "maxTokens": 117964,
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -1812,9 +1442,7 @@
     "contextWindow": 202752,
     "maxTokens": 131072,
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -1837,9 +1465,7 @@
     "contextWindow": 202752,
     "maxTokens": 131072,
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -1871,9 +1497,7 @@
       "max": null
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -1905,9 +1529,7 @@
       "max": null
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -1939,9 +1561,7 @@
       "max": "max"
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -1957,9 +1577,9 @@
       "image"
     ],
     "cost": {
-      "input": 0.01,
-      "output": 0.01,
-      "cacheRead": 0.0003,
+      "input": 0.09,
+      "output": 0.09,
+      "cacheRead": 0.0027,
       "cacheWrite": 0
     },
     "contextWindow": 1048576,
@@ -1984,9 +1604,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -2002,9 +1620,9 @@
       "image"
     ],
     "cost": {
-      "input": 0.01,
-      "output": 0.01,
-      "cacheRead": 0.0003,
+      "input": 0.09,
+      "output": 0.09,
+      "cacheRead": 0.0027,
       "cacheWrite": 0
     },
     "contextWindow": 1048576,
@@ -2029,9 +1647,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -2074,9 +1690,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -2119,9 +1733,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -2164,9 +1776,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -2198,9 +1808,7 @@
       "max": "max"
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -2243,9 +1851,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -2288,30 +1894,8 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
-  },
-  {
-    "type": "chat",
-    "id": "glm-5.4-uncensored",
-    "name": "glm-5.4-uncensored",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0.017284,
-      "output": 0.054321,
-      "cacheRead": 0.00321,
-      "cacheWrite": 0
-    },
-    "contextWindow": 128000,
-    "maxTokens": 16384
   },
   {
     "type": "chat",
@@ -2483,90 +2067,6 @@
   },
   {
     "type": "chat",
-    "id": "gpt-5.6-terra",
-    "name": "gpt-5.6-terra",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 1,
-      "output": 8.99,
-      "cacheRead": 0.1,
-      "cacheWrite": 0
-    },
-    "contextWindow": 272000,
-    "maxTokens": 128000,
-    "thinkingLevelMap": {
-      "off": "none",
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max"
-    },
-    "inputLimits": {
-      "maxRequestBytes": 536870912,
-      "images": {
-        "maxPerRequest": 1500,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    }
-  },
-  {
-    "type": "chat",
-    "id": "gpt-5.6-terra-thinking",
-    "name": "gpt-5.6-terra-thinking",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 1,
-      "output": 8.99,
-      "cacheRead": 0.1,
-      "cacheWrite": 0
-    },
-    "contextWindow": 272000,
-    "maxTokens": 128000,
-    "thinkingLevelMap": {
-      "off": "none",
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max"
-    },
-    "inputLimits": {
-      "maxRequestBytes": 536870912,
-      "images": {
-        "maxPerRequest": 1500,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    }
-  },
-  {
-    "type": "chat",
     "id": "gpt-6-astra",
     "name": "gpt-6-astra",
     "api": "openai-completions",
@@ -2707,90 +2207,6 @@
       "input": 0.1,
       "output": 0.5,
       "cacheRead": 0.01,
-      "cacheWrite": 0
-    },
-    "contextWindow": 272000,
-    "maxTokens": 128000,
-    "thinkingLevelMap": {
-      "off": "none",
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max"
-    },
-    "inputLimits": {
-      "maxRequestBytes": 536870912,
-      "images": {
-        "maxPerRequest": 1500,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    }
-  },
-  {
-    "type": "chat",
-    "id": "gpt-6-sol",
-    "name": "gpt-6-sol",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 1,
-      "output": 8.99,
-      "cacheRead": 0.1,
-      "cacheWrite": 0
-    },
-    "contextWindow": 272000,
-    "maxTokens": 128000,
-    "thinkingLevelMap": {
-      "off": "none",
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max"
-    },
-    "inputLimits": {
-      "maxRequestBytes": 536870912,
-      "images": {
-        "maxPerRequest": 1500,
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    }
-  },
-  {
-    "type": "chat",
-    "id": "gpt-6-sol-thinking",
-    "name": "gpt-6-sol-thinking",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 1,
-      "output": 8.99,
-      "cacheRead": 0.1,
       "cacheWrite": 0
     },
     "contextWindow": 272000,
@@ -3155,6 +2571,38 @@
   },
   {
     "type": "chat",
+    "id": "gpt-oss-120b",
+    "name": "gpt-oss-120b",
+    "api": "openai-completions",
+    "provider": "crowllm",
+    "baseUrl": "https://crowllm.com/v1",
+    "reasoning": true,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0.015,
+      "output": 0.075,
+      "cacheRead": 0.0075,
+      "cacheWrite": 0
+    },
+    "contextWindow": 131072,
+    "maxTokens": 117964,
+    "thinkingLevelMap": {
+      "off": null,
+      "minimal": null,
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": null,
+      "max": null
+    },
+    "compat": {
+      "supportsStrictMode": true
+    }
+  },
+  {
+    "type": "chat",
     "id": "grok-4.7",
     "name": "grok-4.7",
     "api": "openai-completions",
@@ -3193,9 +2641,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -3278,9 +2724,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -3323,9 +2767,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -3359,9 +2801,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -3395,9 +2835,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -3440,26 +2878,24 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
     "type": "chat",
-    "id": "jais-3-mova-36b-a4b:free",
-    "name": "jais-3-mova-36b-a4b:free",
+    "id": "hy4.1-flash",
+    "name": "hy4.1-flash",
     "api": "openai-completions",
     "provider": "crowllm",
     "baseUrl": "https://crowllm.com/v1",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text"
     ],
     "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
+      "input": 0.1,
+      "output": 0.2999,
+      "cacheRead": 0.004,
       "cacheWrite": 0
     },
     "contextWindow": 128000,
@@ -3467,19 +2903,19 @@
   },
   {
     "type": "chat",
-    "id": "k2-horizon-375b-a23b:free",
-    "name": "k2-horizon-375b-a23b:free",
+    "id": "hy4.1-flash-thinking",
+    "name": "hy4.1-flash-thinking",
     "api": "openai-completions",
     "provider": "crowllm",
     "baseUrl": "https://crowllm.com/v1",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text"
     ],
     "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
+      "input": 0.1,
+      "output": 0.2999,
+      "cacheRead": 0.004,
       "cacheWrite": 0
     },
     "contextWindow": 128000,
@@ -3516,9 +2952,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -3552,9 +2986,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -3589,9 +3021,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
       "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true,
       "requiresReasoningContentOnAssistantMessages": true
     }
   },
@@ -3675,9 +3105,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -3720,9 +3148,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -3765,9 +3191,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -3810,9 +3234,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -3827,9 +3249,9 @@
       "text"
     ],
     "cost": {
-      "input": 0.3,
+      "input": 0.4,
       "output": 1.2,
-      "cacheRead": 0.006,
+      "cacheRead": 0.009,
       "cacheWrite": 0
     },
     "contextWindow": 128000,
@@ -3847,9 +3269,9 @@
       "text"
     ],
     "cost": {
-      "input": 0.3,
+      "input": 0.4,
       "output": 1.2,
-      "cacheRead": 0.006,
+      "cacheRead": 0.009,
       "cacheWrite": 0
     },
     "contextWindow": 128000,
@@ -3913,9 +3335,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -3949,9 +3369,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -3985,9 +3403,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -4021,9 +3437,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -4038,9 +3452,9 @@
       "text"
     ],
     "cost": {
-      "input": 0.24,
-      "output": 1.075556,
-      "cacheRead": 0.048,
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
       "cacheWrite": 0
     },
     "contextWindow": 196608,
@@ -4049,306 +3463,7 @@
       "off": null
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
-    }
-  },
-  {
-    "type": "chat",
-    "id": "minimax-m3",
-    "name": "minimax-m3",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 0.3,
-      "output": 1.25,
-      "cacheRead": 0.06,
-      "cacheWrite": 0
-    },
-    "contextWindow": 524288,
-    "maxTokens": 512000,
-    "inputLimits": {
-      "images": {
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
-    }
-  },
-  {
-    "type": "chat",
-    "id": "minimax-m3-thinking",
-    "name": "minimax-m3-thinking",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 0.3,
-      "output": 1.25,
-      "cacheRead": 0.06,
-      "cacheWrite": 0
-    },
-    "contextWindow": 524288,
-    "maxTokens": 512000,
-    "inputLimits": {
-      "images": {
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
-    }
-  },
-  {
-    "type": "chat",
-    "id": "minimax-m3.1-flash",
-    "name": "minimax-m3.1-flash",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 0.15,
-      "output": 0.6,
-      "cacheRead": 0.01,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1048576,
-    "maxTokens": 524288,
-    "thinkingLevelMap": {
-      "off": null,
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max"
-    },
-    "inputLimits": {
-      "images": {
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
-    }
-  },
-  {
-    "type": "chat",
-    "id": "minimax-m3.1-flash-thinking",
-    "name": "minimax-m3.1-flash-thinking",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 0.15,
-      "output": 0.6,
-      "cacheRead": 0.01,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1048576,
-    "maxTokens": 524288,
-    "thinkingLevelMap": {
-      "off": null,
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max"
-    },
-    "inputLimits": {
-      "images": {
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
-    }
-  },
-  {
-    "type": "chat",
-    "id": "minimax-m3.1-flash:free",
-    "name": "minimax-m3.1-flash:free",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1048576,
-    "maxTokens": 524288,
-    "thinkingLevelMap": {
-      "off": null,
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max"
-    },
-    "inputLimits": {
-      "images": {
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
-    }
-  },
-  {
-    "type": "chat",
-    "id": "minimax-m4",
-    "name": "minimax-m4",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 0.55928,
-      "output": 2.16721,
-      "cacheRead": 0.034955,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1000000,
-    "maxTokens": 524288,
-    "thinkingLevelMap": {
-      "off": null,
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max"
-    },
-    "inputLimits": {
-      "images": {
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
-    }
-  },
-  {
-    "type": "chat",
-    "id": "minimax-m4-thinking",
-    "name": "minimax-m4-thinking",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 0.55928,
-      "output": 2.16721,
-      "cacheRead": 0.034955,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1000000,
-    "maxTokens": 524288,
-    "thinkingLevelMap": {
-      "off": null,
-      "minimal": null,
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max"
-    },
-    "inputLimits": {
-      "images": {
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -4358,7 +3473,7 @@
     "api": "openai-completions",
     "provider": "crowllm",
     "baseUrl": "https://crowllm.com/v1",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text"
     ],
@@ -4368,8 +3483,20 @@
       "cacheRead": 0,
       "cacheWrite": 0
     },
-    "contextWindow": 128000,
-    "maxTokens": 16384
+    "contextWindow": 262144,
+    "maxTokens": 235929,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": null,
+      "medium": "medium",
+      "high": "high",
+      "xhigh": null,
+      "max": null
+    },
+    "compat": {
+      "supportsStrictMode": true
+    }
   },
   {
     "type": "chat",
@@ -4400,9 +3527,7 @@
       "max": null
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -4439,7 +3564,7 @@
     "api": "openai-completions",
     "provider": "crowllm",
     "baseUrl": "https://crowllm.com/v1",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text"
     ],
@@ -4449,8 +3574,15 @@
       "cacheRead": 0,
       "cacheWrite": 0
     },
-    "contextWindow": 128000,
-    "maxTokens": 16384
+    "contextWindow": 262144,
+    "maxTokens": 262144,
+    "compat": {
+      "supportsStore": false,
+      "supportsReasoningEffort": false,
+      "maxTokensField": "max_tokens",
+      "supportsLongCacheRetention": false,
+      "supportsStrictMode": false
+    }
   },
   {
     "type": "chat",
@@ -4548,74 +3680,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
-    }
-  },
-  {
-    "type": "chat",
-    "id": "particle-1-uncensored:free",
-    "name": "particle-1-uncensored:free",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 128000,
-    "maxTokens": 16384
-  },
-  {
-    "type": "chat",
-    "id": "particle-1:free",
-    "name": "particle-1:free",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1048576,
-    "maxTokens": 943718,
-    "thinkingLevelMap": {
-      "off": "none",
-      "minimal": "minimal",
-      "low": "low",
-      "medium": "medium",
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": "max"
-    },
-    "inputLimits": {
-      "images": {
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -4649,9 +3714,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -4685,15 +3748,13 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
     "type": "chat",
-    "id": "qwen3.7-plus",
-    "name": "qwen3.7-plus",
+    "id": "qwen3.8-27b-uncensored",
+    "name": "qwen3.8-27b-uncensored",
     "api": "openai-completions",
     "provider": "crowllm",
     "baseUrl": "https://crowllm.com/v1",
@@ -4703,13 +3764,22 @@
       "image"
     ],
     "cost": {
-      "input": 0.2,
-      "output": 4,
-      "cacheRead": 0,
+      "input": 0.7,
+      "output": 3,
+      "cacheRead": 0.1,
       "cacheWrite": 0
     },
-    "contextWindow": 1000000,
-    "maxTokens": 131072,
+    "contextWindow": 262144,
+    "maxTokens": 235929,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": "medium",
+      "high": null,
+      "xhigh": "xhigh",
+      "max": null
+    },
     "inputLimits": {
       "images": {
         "resize": {
@@ -4721,15 +3791,13 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
     "type": "chat",
-    "id": "qwen3.7-plus-thinking",
-    "name": "qwen3.7-plus-thinking",
+    "id": "qwen3.8-27b-uncensored-thinking",
+    "name": "qwen3.8-27b-uncensored-thinking",
     "api": "openai-completions",
     "provider": "crowllm",
     "baseUrl": "https://crowllm.com/v1",
@@ -4739,13 +3807,22 @@
       "image"
     ],
     "cost": {
-      "input": 0.2,
-      "output": 4,
-      "cacheRead": 0,
+      "input": 0.7,
+      "output": 3,
+      "cacheRead": 0.1,
       "cacheWrite": 0
     },
-    "contextWindow": 1000000,
-    "maxTokens": 131072,
+    "contextWindow": 262144,
+    "maxTokens": 235929,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": "medium",
+      "high": null,
+      "xhigh": "xhigh",
+      "max": null
+    },
     "inputLimits": {
       "images": {
         "resize": {
@@ -4757,9 +3834,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -4793,9 +3868,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -4829,9 +3902,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -4955,9 +4026,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -4991,120 +4060,8 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
-  },
-  {
-    "type": "chat",
-    "id": "qwen4-max",
-    "name": "qwen4-max",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 1.75,
-      "output": 3.25,
-      "cacheRead": 0.0375,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1000000,
-    "maxTokens": 131072,
-    "thinkingLevelMap": {
-      "off": "none",
-      "minimal": null,
-      "low": "low",
-      "medium": null,
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": null
-    },
-    "inputLimits": {
-      "images": {
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
-    }
-  },
-  {
-    "type": "chat",
-    "id": "qwen4-max-thinking",
-    "name": "qwen4-max-thinking",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 1.75,
-      "output": 3.25,
-      "cacheRead": 0.0375,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1000000,
-    "maxTokens": 131072,
-    "thinkingLevelMap": {
-      "off": "none",
-      "minimal": null,
-      "low": "low",
-      "medium": null,
-      "high": "high",
-      "xhigh": "xhigh",
-      "max": null
-    },
-    "inputLimits": {
-      "images": {
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
-    }
-  },
-  {
-    "type": "chat",
-    "id": "solar-mini4:free",
-    "name": "solar-mini4:free",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 128000,
-    "maxTokens": 16384
   },
   {
     "type": "chat",
@@ -5239,41 +4196,5 @@
     },
     "contextWindow": 128000,
     "maxTokens": 16384
-  },
-  {
-    "type": "chat",
-    "id": "xiaomi/mimo-v2.6-pro",
-    "name": "xiaomi/mimo-v2.6-pro",
-    "api": "openai-completions",
-    "provider": "crowllm",
-    "baseUrl": "https://crowllm.com/v1",
-    "reasoning": true,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 0.0699,
-      "output": 0.0522,
-      "cacheRead": 0.00044,
-      "cacheWrite": 0
-    },
-    "contextWindow": 1048576,
-    "maxTokens": 131072,
-    "inputLimits": {
-      "images": {
-        "resize": {
-          "maxWidth": 2000,
-          "maxHeight": 2000,
-          "maxBytes": 4718592,
-          "jpegQuality": 80
-        }
-      }
-    },
-    "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
-    }
   }
 ]

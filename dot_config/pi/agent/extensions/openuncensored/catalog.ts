@@ -1,6 +1,8 @@
 import {
   DEFAULT_CACHE_TTL_MS,
   buildBuiltinModelIndex,
+  lookupBuiltinModel,
+  sanitizeBuiltinCompat,
 } from "../dynamic-provider/catalog-cache.js";
 
 export const OPENUNCENSORED_PROVIDER_ID = "openuncensored";
@@ -51,23 +53,6 @@ interface RawModelEntry {
   pricing?: RawPricing;
   tags?: string[];
   available?: boolean;
-}
-
-function lookupBuiltin(index: Map<string, any>, raw: RawModelEntry): any {
-  const candidates: string[] = [raw.id.toLowerCase()];
-  if (raw.base_model && raw.base_model !== "unknown") {
-    const lowerBase = raw.base_model.toLowerCase();
-    candidates.push(lowerBase);
-    const slashIdx = lowerBase.indexOf("/");
-    if (slashIdx !== -1) {
-      candidates.push(lowerBase.slice(slashIdx + 1));
-    }
-  }
-  for (const key of candidates) {
-    const hit = index.get(key);
-    if (hit !== undefined) return hit;
-  }
-  return undefined;
 }
 
 function roundCost(value: number): number {
@@ -157,7 +142,10 @@ export async function fetchOpenUncensoredCatalog(
     }
     seenIds.add(raw.id);
 
-    const builtin = lookupBuiltin(builtinIndex, raw);
+    const builtin = lookupBuiltinModel(
+      builtinIndex,
+      raw.base_model && raw.base_model !== "unknown" ? [raw.id, raw.base_model] : raw.id,
+    );
     const contextWindow =
       typeof raw.context_length === "number" && raw.context_length > 0
         ? raw.context_length
@@ -192,12 +180,9 @@ export async function fetchOpenUncensoredCatalog(
     if (builtin?.inputLimits && typeof builtin.inputLimits === "object") {
       model.inputLimits = builtin.inputLimits;
     }
-    if (
-      builtin?.api === "openai-completions" &&
-      builtin?.compat &&
-      typeof builtin.compat === "object"
-    ) {
-      model.compat = builtin.compat;
+    const compat = sanitizeBuiltinCompat("openai-completions", builtin);
+    if (compat) {
+      model.compat = compat;
     }
 
     models.push(model);

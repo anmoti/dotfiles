@@ -1,7 +1,9 @@
 import {
   DEFAULT_CACHE_TTL_MS,
   buildBuiltinModelIndex,
+  lookupBuiltinModel,
   pickPositiveNumber,
+  sanitizeBuiltinCompat,
 } from "../dynamic-provider/catalog-cache.js";
 
 export const OPENKODO_PROVIDER_ID = "openkodo";
@@ -159,20 +161,6 @@ export function selectEndpoint(id: string): {
   return { api: "openai-completions", baseUrl: OPENKODO_OPENAI_BASE_URL };
 }
 
-function lookupBuiltin(index: Map<string, any>, id: string): any {
-  const lower = id.toLowerCase();
-  const candidates = [lower];
-  const slashIdx = lower.indexOf("/");
-  if (slashIdx !== -1) {
-    candidates.push(lower.slice(slashIdx + 1));
-  }
-  for (const key of candidates) {
-    const hit = index.get(key);
-    if (hit !== undefined) return hit;
-  }
-  return undefined;
-}
-
 function parseInputModalities(raw: RawModelEntry): ("text" | "image")[] {
   const result = new Set<"text" | "image">();
   const inputModalities = raw.architecture?.input_modalities;
@@ -228,25 +216,6 @@ function buildThinkingLevelMap(
   return undefined;
 }
 
-function sanitizeCompat(
-  api: OpenKodoApi,
-  builtin: any,
-): Record<string, unknown> | undefined {
-  if (builtin?.api !== api || !builtin?.compat || typeof builtin.compat !== "object") {
-    return undefined;
-  }
-  const compat: Record<string, unknown> = { ...builtin.compat };
-  if (api === "openai-completions") {
-    if (compat.thinkingFormat === "openrouter") {
-      delete compat.thinkingFormat;
-    }
-    delete compat.sendSessionAffinityHeaders;
-  } else if (api === "anthropic-messages") {
-    delete compat.allowedFallbackModels;
-  }
-  return Object.keys(compat).length > 0 ? compat : undefined;
-}
-
 export async function fetchOpenKodoCatalog(
   signal?: AbortSignal,
 ): Promise<OpenKodoModel[]> {
@@ -274,7 +243,7 @@ export async function fetchOpenKodoCatalog(
     }
     seenIds.add(raw.id);
 
-    const builtin = lookupBuiltin(builtinIndex, raw.id);
+    const builtin = lookupBuiltinModel(builtinIndex, raw.id);
     const { api, baseUrl } = selectEndpoint(raw.id);
 
     const contextWindow =
@@ -326,7 +295,7 @@ export async function fetchOpenKodoCatalog(
     if (builtin?.inputLimits && typeof builtin.inputLimits === "object") {
       model.inputLimits = builtin.inputLimits;
     }
-    const compat = sanitizeCompat(api, builtin);
+    const compat = sanitizeBuiltinCompat(api, builtin);
     if (compat) {
       model.compat = compat;
     }

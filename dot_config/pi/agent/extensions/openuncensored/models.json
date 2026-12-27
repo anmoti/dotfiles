@@ -35,7 +35,6 @@
       "supportsReasoningEffort": true,
       "supportsUsageInStreaming": true,
       "maxTokensField": "max_tokens",
-      "sendSessionAffinityHeaders": true,
       "supportsLongCacheRetention": false,
       "thinkingFormat": "openai"
     }
@@ -75,7 +74,6 @@
       "supportsReasoningEffort": true,
       "supportsUsageInStreaming": true,
       "maxTokensField": "max_tokens",
-      "sendSessionAffinityHeaders": true,
       "supportsLongCacheRetention": false,
       "thinkingFormat": "openai"
     }
@@ -317,7 +315,6 @@
       "supportsReasoningEffort": true,
       "supportsUsageInStreaming": true,
       "maxTokensField": "max_tokens",
-      "sendSessionAffinityHeaders": true,
       "supportsLongCacheRetention": false,
       "thinkingFormat": "openai"
     }
@@ -367,7 +364,6 @@
       "supportsReasoningEffort": true,
       "supportsUsageInStreaming": true,
       "maxTokensField": "max_tokens",
-      "sendSessionAffinityHeaders": true,
       "supportsLongCacheRetention": false,
       "thinkingFormat": "openai"
     }
@@ -408,7 +404,6 @@
       "supportsReasoningEffort": true,
       "supportsUsageInStreaming": true,
       "maxTokensField": "max_tokens",
-      "sendSessionAffinityHeaders": true,
       "supportsLongCacheRetention": false,
       "thinkingFormat": "openai"
     }
@@ -458,7 +453,6 @@
       "supportsReasoningEffort": true,
       "supportsUsageInStreaming": true,
       "maxTokensField": "max_tokens",
-      "sendSessionAffinityHeaders": true,
       "supportsLongCacheRetention": false,
       "thinkingFormat": "openai"
     }
@@ -499,7 +493,6 @@
       "supportsReasoningEffort": true,
       "supportsUsageInStreaming": true,
       "maxTokensField": "max_tokens",
-      "sendSessionAffinityHeaders": true,
       "supportsLongCacheRetention": false,
       "thinkingFormat": "openai"
     }
@@ -523,7 +516,30 @@
       "cacheWrite": 0
     },
     "contextWindow": 1000000,
-    "maxTokens": 16384
+    "maxTokens": 500000,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "requiresReasoningContentOnAssistantMessages": true
+    }
   },
   {
     "type": "chat",
@@ -544,7 +560,21 @@
       "cacheWrite": 0
     },
     "contextWindow": 1000000,
-    "maxTokens": 16384
+    "maxTokens": 500000,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "requiresReasoningContentOnAssistantMessages": true
+    }
   },
   {
     "type": "chat",
@@ -565,7 +595,30 @@
       "cacheWrite": 0
     },
     "contextWindow": 1000000,
-    "maxTokens": 16384
+    "maxTokens": 500000,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "requiresReasoningContentOnAssistantMessages": true
+    }
   },
   {
     "type": "chat",
@@ -618,7 +671,30 @@
       "cacheWrite": 0
     },
     "contextWindow": 1000000,
-    "maxTokens": 16384
+    "maxTokens": 500000,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "requiresReasoningContentOnAssistantMessages": true
+    }
   },
   {
     "type": "chat",
@@ -815,7 +891,6 @@
       "supportsReasoningEffort": true,
       "supportsUsageInStreaming": true,
       "maxTokensField": "max_tokens",
-      "sendSessionAffinityHeaders": true,
       "supportsLongCacheRetention": false,
       "thinkingFormat": "openai"
     }
@@ -838,7 +913,10 @@
       "cacheWrite": 0
     },
     "contextWindow": 1000000,
-    "maxTokens": 16384
+    "maxTokens": 500000,
+    "compat": {
+      "supportsStrictMode": true
+    }
   },
   {
     "type": "chat",
@@ -911,9 +989,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -947,9 +1023,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -983,9 +1057,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -997,7 +1069,8 @@
     "baseUrl": "https://api.openuncensored.com/v1",
     "reasoning": false,
     "input": [
-      "text"
+      "text",
+      "image"
     ],
     "cost": {
       "input": 2.25,
@@ -1018,9 +1091,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -1083,9 +1154,7 @@
     "contextWindow": 1000000,
     "maxTokens": 262144,
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -1166,7 +1235,20 @@
       "cacheWrite": 0
     },
     "contextWindow": 1000000,
-    "maxTokens": 16384
+    "maxTokens": 131072,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true
+    }
   },
   {
     "type": "chat",
@@ -1186,7 +1268,20 @@
       "cacheWrite": 0
     },
     "contextWindow": 1000000,
-    "maxTokens": 16384
+    "maxTokens": 131072,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true
+    }
   },
   {
     "type": "chat",
@@ -1398,9 +1493,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -1422,7 +1515,20 @@
       "cacheWrite": 0
     },
     "contextWindow": 1000000,
-    "maxTokens": 16384
+    "maxTokens": 235929,
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true
+    }
   },
   {
     "type": "chat",
@@ -1464,7 +1570,29 @@
       "cacheWrite": 0
     },
     "contextWindow": 1000000,
-    "maxTokens": 16384
+    "maxTokens": 235929,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": "medium",
+      "high": null,
+      "xhigh": "xhigh",
+      "max": null
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true
+    }
   },
   {
     "type": "chat",
@@ -1497,9 +1625,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {
@@ -1542,9 +1668,7 @@
       }
     },
     "compat": {
-      "thinkingFormat": "openrouter",
-      "supportsStrictMode": true,
-      "sendSessionAffinityHeaders": true
+      "supportsStrictMode": true
     }
   },
   {

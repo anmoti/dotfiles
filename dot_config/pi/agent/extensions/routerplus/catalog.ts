@@ -4,7 +4,9 @@ import {
 import {
   DEFAULT_CACHE_TTL_MS,
   buildBuiltinModelIndex,
+  lookupBuiltinModel,
   pickPositiveNumber,
+  sanitizeBuiltinCompat,
 } from "../dynamic-provider/catalog-cache.js";
 
 export const ROUTERPLUS_PROVIDER_ID = "routerplus";
@@ -161,25 +163,6 @@ export function selectEndpoint(
   return { api: "openai-completions", baseUrl: ROUTERPLUS_OPENAI_BASE_URL };
 }
 
-function lookupBuiltin(index: Map<string, any>, id: string): any {
-  const lower = id.toLowerCase();
-  const candidates = [lower];
-  const slashIdx = lower.indexOf("/");
-  if (slashIdx !== -1) {
-    candidates.push(lower.slice(slashIdx + 1));
-  }
-  // RouterPlus は claude-opus-4-6 のようにドットをハイフンで表現する場合がある。
-  const normalizedDots = lower.replace(/-(\d+)-(\d+)(?=-|$)/g, "-$1.$2");
-  if (normalizedDots !== lower) {
-    candidates.push(normalizedDots);
-  }
-  for (const key of candidates) {
-    const hit = index.get(key);
-    if (hit !== undefined) return hit;
-  }
-  return undefined;
-}
-
 function parseInputModalities(
   raw: RawModelEntry,
   builtin: any,
@@ -213,25 +196,6 @@ function isSupportedChatModel(raw: RawModelEntry): boolean {
     return false;
   }
   return true;
-}
-
-function sanitizeCompat(
-  api: RouterPlusApi,
-  builtin: any,
-): Record<string, unknown> | undefined {
-  if (builtin?.api !== api || !builtin?.compat || typeof builtin.compat !== "object") {
-    return undefined;
-  }
-  const compat: Record<string, unknown> = { ...builtin.compat };
-  if (api === "openai-completions") {
-    if (compat.thinkingFormat === "openrouter") {
-      delete compat.thinkingFormat;
-    }
-    delete compat.sendSessionAffinityHeaders;
-  } else if (api === "anthropic-messages") {
-    delete compat.allowedFallbackModels;
-  }
-  return Object.keys(compat).length > 0 ? compat : undefined;
 }
 
 export async function fetchRouterPlusCatalog(
@@ -268,7 +232,7 @@ export async function fetchRouterPlusCatalog(
     }
     seenIds.add(raw.id);
 
-    const builtin = lookupBuiltin(builtinIndex, raw.id);
+    const builtin = lookupBuiltinModel(builtinIndex, raw.id);
     const { api, baseUrl } = selectEndpoint(raw.providers);
 
     const contextWindow =
@@ -315,7 +279,7 @@ export async function fetchRouterPlusCatalog(
     if (builtin?.inputLimits && typeof builtin.inputLimits === "object") {
       model.inputLimits = builtin.inputLimits;
     }
-    const compat = sanitizeCompat(api, builtin);
+    const compat = sanitizeBuiltinCompat(api, builtin);
     if (compat) {
       model.compat = compat;
     }

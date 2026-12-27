@@ -119,3 +119,88 @@ export function pickPositiveNumber(...values: unknown[]): number | undefined {
   }
   return undefined;
 }
+
+const DATE_SUFFIX_RE = /-(?:\d{4}|\d{8}|\d{4}-\d{2}-\d{2})$/;
+const VARIANT_SUFFIX_RE = /(?::free|-(?:thinking|uncensored|heretic|cyber))$/i;
+
+function addNormalizedCandidates(
+  candidates: string[],
+  seen: Set<string>,
+  base: string,
+): void {
+  const push = (value: string) => {
+    if (value && !seen.has(value)) {
+      seen.add(value);
+      candidates.push(value);
+    }
+  };
+  push(base);
+  // RouterPlus 等は claude-opus-4-6 のようにドットをハイフンで表現する場合がある。
+  push(base.replace(/-(\d+)-(\d+)(?=-|$)/g, "-$1.$2"));
+}
+
+export function lookupBuiltinModel(
+  index: Map<string, any>,
+  idOrIds: string | readonly (string | null | undefined)[],
+): any {
+  const inputs = Array.isArray(idOrIds) ? idOrIds : [idOrIds];
+  const exactCandidates: string[] = [];
+  const exactSeen = new Set<string>();
+
+  for (const rawId of inputs) {
+    if (typeof rawId !== "string" || !rawId) continue;
+    const lower = rawId.toLowerCase();
+    addNormalizedCandidates(exactCandidates, exactSeen, lower);
+    const slashIdx = lower.indexOf("/");
+    if (slashIdx !== -1) {
+      addNormalizedCandidates(exactCandidates, exactSeen, lower.slice(slashIdx + 1));
+    }
+  }
+
+  for (const key of exactCandidates) {
+    const hit = index.get(key);
+    if (hit !== undefined) return hit;
+  }
+
+  // 完全一致が見つからない場合、末尾のバリアント (:free, -thinking, -uncensored 等) と
+  // 日付スナップショット (-1214, -20261214, -2026-12-14) を順に剥がしてフォールバックする。
+  const fallbackCandidates: string[] = [];
+  const fallbackSeen = new Set<string>(exactSeen);
+  for (const key of exactCandidates) {
+    let current = key;
+    for (let i = 0; i < 4; i++) {
+      const next = current.replace(VARIANT_SUFFIX_RE, "").replace(DATE_SUFFIX_RE, "");
+      if (next === current || !next) break;
+      current = next;
+      if (!fallbackSeen.has(current)) {
+        fallbackSeen.add(current);
+        fallbackCandidates.push(current);
+      }
+    }
+  }
+
+  for (const key of fallbackCandidates) {
+    const hit = index.get(key);
+    if (hit !== undefined) return hit;
+  }
+  return undefined;
+}
+
+export function sanitizeBuiltinCompat(
+  api: string,
+  builtin: any,
+): Record<string, unknown> | undefined {
+  if (builtin?.api !== api || !builtin?.compat || typeof builtin.compat !== "object") {
+    return undefined;
+  }
+  const compat: Record<string, unknown> = { ...builtin.compat };
+  if (api === "openai-completions") {
+    if (compat.thinkingFormat === "openrouter") {
+      delete compat.thinkingFormat;
+    }
+    delete compat.sendSessionAffinityHeaders;
+  } else if (api === "anthropic-messages") {
+    delete compat.allowedFallbackModels;
+  }
+  return Object.keys(compat).length > 0 ? compat : undefined;
+}

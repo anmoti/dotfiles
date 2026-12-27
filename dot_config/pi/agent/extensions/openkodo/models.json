@@ -449,6 +449,50 @@
       "high": "high",
       "xhigh": null,
       "max": "max"
+    },
+    "inputLimits": {
+      "images": {
+        "resize": {
+          "maxWidth": 2000,
+          "maxHeight": 2000,
+          "maxBytes": 4718592,
+          "jpegQuality": 80
+        }
+      }
+    },
+    "compat": {
+      "supportsStrictMode": true,
+      "requiresReasoningContentOnAssistantMessages": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-1214-fast",
+    "name": "DeepSeek V4.1 Flash 1214 Fast",
+    "api": "openai-completions",
+    "provider": "openkodo",
+    "baseUrl": "https://api.openkodo.ai/v1",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.3,
+      "output": 1.2,
+      "cacheRead": 0.006,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 393216,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
@@ -925,6 +969,36 @@
     },
     "compat": {
       "supportsStrictMode": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "kimi-k3.2-flash",
+    "name": "Kimi K3.2 Flash",
+    "api": "openai-completions",
+    "provider": "openkodo",
+    "baseUrl": "https://api.openkodo.ai/v1",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.18,
+      "output": 0.72,
+      "cacheRead": 0.004,
+      "cacheWrite": 0
+    },
+    "contextWindow": 1000000,
+    "maxTokens": 131072,
+    "thinkingLevelMap": {
+      "off": null,
+      "minimal": null,
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": null,
+      "max": null
     }
   },
   {

@@ -1,6 +1,8 @@
 import {
   DEFAULT_CACHE_TTL_MS,
   buildBuiltinModelIndex,
+  lookupBuiltinModel,
+  sanitizeBuiltinCompat,
 } from "../dynamic-provider/catalog-cache.js";
 
 export const CROWLLM_PROVIDER_ID = "crowllm";
@@ -178,7 +180,7 @@ export async function fetchCrowLLMCatalog(signal?: AbortSignal): Promise<CrowLLM
 
     const exactPricing = pricingMap.get(raw.id);
     const fallbackPricing = exactPricing ?? lookupByCandidates(pricingMap, raw.id);
-    const builtin = lookupByCandidates(builtinIndex, raw.id, true);
+    const builtin = lookupBuiltinModel(builtinIndex, raw.id);
 
     const endpointTypes =
       raw.supported_endpoint_types ?? fallbackPricing?.supported_endpoint_types;
@@ -220,8 +222,9 @@ export async function fetchCrowLLMCatalog(signal?: AbortSignal): Promise<CrowLLM
     if (builtin?.inputLimits && typeof builtin.inputLimits === "object") {
       model.inputLimits = builtin.inputLimits;
     }
-    if (builtin?.api === api && builtin?.compat && typeof builtin.compat === "object") {
-      model.compat = builtin.compat;
+    const compat = sanitizeBuiltinCompat(api, builtin);
+    if (compat) {
+      model.compat = compat;
     }
 
     models.push(model);
