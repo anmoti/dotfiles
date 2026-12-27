@@ -16,6 +16,15 @@
 - `openkodo`、`crowllm`、`openuncensored` は `dynamic-provider` の共通実装を使います。
   共通処理を直すときは、影響する拡張をすべて確認してください。
 
+## プロンプト履歴
+
+- `prompt-history` は、現在の作業ディレクトリの過去セッションからユーザーのプロンプトを読み込み、エディタの履歴に追加します。
+  これにより、新しいセッションでも ↑/↓ で過去のプロンプトを呼び出して再送できます。
+- 履歴は `ctx.sessionManager.getSessionDir()` のセッション JSONL から読みます。
+  スラッシュコマンド、`!` で始まるインラインバッシュ、スキル展開ブロックは履歴に含めません。
+- 既存のエディタ実装 (`pi-zentui` など) を置き換えず、`ctx.ui.getEditorComponent()` で取得したファクトリをラップします。
+  エディタを差し替える拡張と併用するため、この形を保ってください。
+
 ## カタログの反映
 
 - `dynamic-provider` を使う拡張は、同梱の `models.json` より `~/.config/pi/agent/models-store.json` のキャッシュを優先します。
