@@ -23,18 +23,12 @@ journalを `~/Documents/Obsidian Vault/journals/` に、vaultの規約に従っ�
 
 ### Step 2 - 置き場所と書き方を決める
 
-- 置き場所は `journals/github.com/<owner>/<repo>/YYYY-MM-DD-slug.md` です。
-  GitHubにないローカルのプロジェクトは `journals/local/<project>/` に置かれている例があります。
-- 対象リポジトリのディレクトリに `CLAUDE.md` があれば、それに従います（例: `infrastructure` は `YYYYMMDD-slug.md`）。
-- 1ファイル1トピックです。複数のテーマがあれば分けます。
+- 置き場所・ファイル名・書き方は `journals/README.md` の規約に従います。
 - 同じ日・同じトピックの既存ファイルがないか確認します（`ls` か、qmd MCPの検索）。あれば、新規作成ではなく更新します。
 
 ### Step 3 - 書く
 
 - 会話の中で実際に確認できた事実と、未確認のことを分けて書きます。推測を事実として書きません。
-- frontmatter（`repo` / `date` / `tags` / `status`）を付けます。日付は、実行時点の今日の日付です。
-- 本文中のパスは `owner/repo:path/to/file` の形で書きます。
-- 関連するjournalがあれば、`[[ファイル名]]` でリンクします。
 - 「次にやること」（実装ログでは「未対応・保留」）には、未実施のものを、未チェックの `- [ ]` で書きます。
 
 ### Step 4 - 索引に反映する
